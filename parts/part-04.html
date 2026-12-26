@@ -1,0 +1,140 @@
+    <div class="wrap result-wrap">
+      <div class="result-card">
+        <p class="result-kicker" id="resultTopic">Тема</p>
+        <h2 class="result-title" id="resultTitle" tabindex="-1">Тренировка завершена!</h2>
+        <p class="result-score"><strong id="resultScore">0 из 8</strong> задач решено с первой попытки</p>
+        <div class="result-stars" id="resultStars" role="img" aria-label="Звёзд: 0 из 3"></div>
+        <p class="result-stars-text" id="resultStarsText"></p>
+        <p class="result-note" id="resultNote"></p>
+        <h3 class="result-rules-title">Повтори правила</h3>
+        <ul class="result-rules" id="resultRules"></ul>
+        <div class="result-actions">
+          <button type="button" class="btn btn-sun" id="resultAgain">Ещё тренировка</button>
+          <button type="button" class="btn btn-outline" id="resultHome">К другим темам</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">×÷</span>
+      <span>
+        <span class="brand-name">Тренажёр для пятиклассника</span>
+        <span class="brand-sub">математика · 5 класс</span>
+      </span>
+    </div>
+    <p>Работает без интернета. Прогресс сохраняется только в этом браузере, на этом устройстве.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+/* LOGIC-START — здесь только вычисления и генераторы заданий, без DOM */
+  var DEFAULT_SEED = null;
+  var rng = Math.random;
+  function makeRng(seed) {
+    var t = seed >>> 0;
+    return function () {
+      t += 0x6D2B79F5;
+      var r = Math.imul(t ^ (t >>> 15), 1 | t);
+      r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function rnd() { return rng(); }
+  function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+  function pick(arr) { return arr[Math.floor(rnd() * arr.length)]; }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { var t = a % b; a = b; b = t; }
+    return a || 1;
+  }
+  function fracStr(n, d) {
+    var g = gcd(n, d); n = n / g; d = d / g;
+    return d === 1 ? String(n) : n + '/' + d;
+  }
+  function dec(x) {
+    var r = Math.round(x * 1000) / 1000;
+    return String(r).replace('.', ',');
+  }
+  function fixed2(x) { return x.toFixed(2).replace('.', ','); }
+  function choiceTask(prompt, correctText, wrongTexts, rule, explain) {
+    var opts = shuffle(wrongTexts.slice().concat([correctText]));
+    return { kind: 'choice', prompt: prompt, options: opts, answer: opts.indexOf(correctText), rule: rule, explain: explain };
+  }
+
+  /* --- Тема 1. Натуральные числа --- */
+  function gNatMulAdd() {
+    var a = ri(3, 9), b = ri(4, 9), c = ri(10, 90), p = a * b, ans = p + c;
+    return { kind: 'number', prompt: 'Вычислите: ' + a + ' · ' + b + ' + ' + c, answer: ans, placeholder: 'Например: 78',
+      rule: 'В выражении без скобок сначала выполняют умножение и деление, а потом — сложение и вычитание.',
+      explain: 'Сначала умножение: ' + a + ' · ' + b + ' = ' + p + '. Потом сложение: ' + p + ' + ' + c + ' = ' + ans + '.' };
+  }
+  function gNatDivAdd() {
+    var b = ri(3, 9), k = ri(4, 9), a = b * k, c = ri(10, 80), ans = k + c;
+    return { kind: 'number', prompt: 'Вычислите: ' + a + ' : ' + b + ' + ' + c, answer: ans, placeholder: 'Например: 25',
+      rule: 'В выражении без скобок сначала выполняют умножение и деление, а потом — сложение и вычитание.',
+      explain: 'Сначала деление: ' + a + ' : ' + b + ' = ' + k + '. Потом сложение: ' + k + ' + ' + c + ' = ' + ans + '.' };
+  }
+  function gNatParen() {
+    var a = ri(5, 15), b = ri(3, 12), c = ri(3, 7), s = a + b, ans = s * c;
+    return { kind: 'number', prompt: 'Вычислите: (' + a + ' + ' + b + ') · ' + c, answer: ans, placeholder: 'Например: 60',
+      rule: 'Действие в скобках выполняют первым.',
+      explain: 'Сначала действие в скобках: ' + a + ' + ' + b + ' = ' + s + '. Затем умножение: ' + s + ' · ' + c + ' = ' + ans + '.' };
+  }
+  function gNatMulSub() {
+    var a = ri(4, 9), b = ri(4, 9), p = a * b, c = ri(10, p - 1), ans = p - c;
+    return { kind: 'number', prompt: 'Вычислите: ' + a + ' · ' + b + ' − ' + c, answer: ans, placeholder: 'Например: 27',
+      rule: 'В выражении без скобок сначала выполняют умножение и деление, а потом — сложение и вычитание.',
+      explain: 'Сначала умножение: ' + a + ' · ' + b + ' = ' + p + '. Потом вычитание: ' + p + ' − ' + c + ' = ' + ans + '.' };
+  }
+  function gNatOrder() {
+    var kind = pick(['add', 'sub', 'mul', 'div']), a, b, c, prompt, correctName;
+    if (kind === 'add') {
+      a = ri(10, 60); b = ri(3, 9); c = ri(2, 6);
+      prompt = 'Какое действие нужно выполнить последним: ' + a + ' + ' + b + ' · ' + c + '?';
+      correctName = 'сложение';
+    } else if (kind === 'sub') {
+      a = ri(3, 9); b = ri(3, 9); c = ri(2, 20);
+      prompt = 'Какое действие нужно выполнить последним: ' + a + ' · ' + b + ' − ' + c + '?';
+      correctName = 'вычитание';
+    } else if (kind === 'mul') {
+      a = ri(3, 12); b = ri(2, 9); c = ri(2, 6);
+      prompt = 'Какое действие нужно выполнить последним: (' + a + ' + ' + b + ') · ' + c + '?';
+      correctName = 'умножение';
+    } else {
+      b = ri(2, 9); a = b * ri(2, 9); c = ri(2, 9);
+      prompt = 'Какое действие нужно выполнить последним: ' + a + ' : ' + b + ' · ' + c + '?';
+      correctName = 'умножение';
+    }
+    var rule = 'Без скобок сначала выполняют умножение и деление, затем сложение и вычитание. Действие в скобках выполняют первым.';
+    var wrong = ['сложение', 'вычитание', 'умножение', 'деление'].filter(function (x) { return x !== correctName; });
+    return choiceTask(prompt, correctName, wrong, rule, 'По правилу порядка действий последним здесь выполняют ' + correctName + '.');
+  }
+
+  /* --- Тема 2. Обыкновенные дроби --- */
+  function gFracCompare() {
+    var b = pick([5, 6, 7, 8, 9, 10, 12]);
+    var a = ri(1, b - 1), c = ri(1, b - 1);
+    while (c === a) c = ri(1, b - 1);
+    var correct = a > c ? 'первая больше' : 'вторая больше';
+    var wrong = ['первая больше', 'вторая больше', 'они равны', 'сравнить нельзя'].filter(function (x) { return x !== correct; });
+    return choiceTask('Сравните дроби: ' + a + '/' + b + ' и ' + c + '/' + b, correct, wrong,
+      'Из двух дробей с одинаковыми знаменателями больше та, у которой числитель больше.',
+      'Знаменатели одинаковые, поэтому сравниваем числители: ' + a + (a > c ? ' > ' : ' < ') + c + '. Значит, ' + (a > c ? 'первая дробь больше.' : 'вторая дробь больше.'));
+  }
+  function gFracAdd() {
+    var b = pick([5, 6, 7, 8, 9, 10]), a, c;
+    do { a = ri(1, b - 2); c = ri(1, b - 2); } while (a + c === b);
+    var n = a + c;
