@@ -803,3 +803,193 @@
     var task = session.topic.generators[item.genIndex]();
     session.current = { task: task, attempts: 0, phase: 'answering', chosenWrong: [] };
 
+    document.getElementById('taskProgress').textContent = 'Задача ' + (session.pos + 1) + ' из ' + session.queue.length + (item.kind === 'repeat' ? ' · повторение' : '');
+    document.getElementById('repeatBadge').hidden = item.kind !== 'repeat';
+    document.getElementById('progressFill').style.width = Math.round((session.pos / session.queue.length) * 100) + '%';
+
+    var card = document.getElementById('taskCard');
+    card.textContent = '';
+
+    var prompt = document.createElement('p');
+    prompt.className = 'task-prompt';
+    prompt.id = 'taskPrompt';
+    prompt.textContent = task.prompt;
+    card.appendChild(prompt);
+
+    if (task.kind === 'choice') {
+      var group = document.createElement('div');
+      group.className = 'options';
+      group.id = 'optionsGroup';
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-labelledby', 'taskPrompt');
+      task.options.forEach(function (opt, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'option';
+        b.id = 'opt-' + i;
+        b.setAttribute('data-i', String(i));
+        var letter = document.createElement('span');
+        letter.className = 'letter';
+        letter.setAttribute('aria-hidden', 'true');
+        letter.textContent = OPTION_LETTERS[i] || String(i + 1);
+        var txt = document.createElement('span');
+        txt.textContent = opt;
+        b.appendChild(letter); b.appendChild(txt);
+        b.addEventListener('click', function () { onChoose(i, b); });
+        group.appendChild(b);
+      });
+      card.appendChild(group);
+    } else {
+      var form = document.createElement('form');
+      form.className = 'answer-form';
+      form.id = 'answerForm';
+      form.noValidate = true;
+      var label = document.createElement('label');
+      label.className = 'sr-only';
+      label.setAttribute('for', 'answerInput');
+      label.textContent = 'Твой ответ';
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.id = 'answerInput';
+      input.className = 'answer-input';
+      input.placeholder = task.placeholder || 'Твой ответ';
+      input.autocomplete = 'off';
+      input.setAttribute('autocapitalize', 'off');
+      input.setAttribute('spellcheck', 'false');
+      input.setAttribute('inputmode', task.kind === 'number' ? 'decimal' : 'text');
+      input.setAttribute('aria-describedby', 'answerHint');
+      var btn = document.createElement('button');
+      btn.type = 'submit';
+      btn.id = 'checkBtn';
+      btn.className = 'btn btn-sun';
+      btn.textContent = 'Проверить';
+      form.appendChild(label); form.appendChild(input); form.appendChild(btn);
+      form.addEventListener('submit', onAnswerSubmit);
+      card.appendChild(form);
+      var hint = document.createElement('p');
+      hint.className = 'answer-hint';
+      hint.id = 'answerHint';
+      hint.textContent = task.kind === 'fraction'
+        ? 'Запиши ответ дробью, например: 5/7. Можно и десятичной дробью.'
+        : 'Запиши только число. Дробную часть отделяй запятой, например: 3,5.';
+      card.appendChild(hint);
+    }
+
+    var fb = document.createElement('div');
+    fb.id = 'feedback';
+    fb.setAttribute('aria-live', 'polite');
+    card.appendChild(fb);
+    var actions = document.createElement('div');
+    actions.id = 'taskActions';
+    card.appendChild(actions);
+
+    if (task.kind === 'choice') {
+      var first = document.getElementById('opt-0');
+      if (first) first.focus();
+    } else {
+      var inp = document.getElementById('answerInput');
+      if (inp) inp.focus();
+    }
+  }
+/* ---------- Проверка ответа и обратная связь ---------- */
+  function answerText(task) {
+    if (task.kind === 'choice') return task.options[task.answer];
+    if (task.kind === 'fraction') return fracStr(task.answer[0], task.answer[1]);
+    return dec(task.answer);
+  }
+
+  function isCorrect(task, raw) {
+    var s = String(raw).replace(/\u00A0/g, ' ').trim();
+    if (!s) return false;
+    if (task.kind === 'choice') return Number(s) === task.answer;
+    if (task.kind === 'number') {
+      var norm = s.replace(/\s+/g, '').replace(',', '.');
+      if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(norm)) return false;
+      return Math.abs(parseFloat(norm) - task.answer) < 0.001;
+    }
+    var m = s.match(/^(\d+)\s*\/\s*(\d+)$/);
+    if (m) {
+      var a = Number(m[1]), b = Number(m[2]);
+      if (b === 0) return false;
+      return a * task.answer[1] === task.answer[0] * b;
+    }
+    var num = s.replace(/\s+/g, '').replace(',', '.');
+    if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(num)) {
+      return Math.abs(parseFloat(num) - task.answer[0] / task.answer[1]) < 0.001;
+    }
+    return false;
+  }
+
+  function setInlineError(msg) {
+    var el = document.getElementById('answerError');
+    if (!msg) { if (el) el.hidden = true; return; }
+    if (!el) {
+      el = document.createElement('p');
+      el.id = 'answerError';
+      el.className = 'inline-error';
+      el.setAttribute('role', 'alert');
+      var fb = document.getElementById('feedback');
+      fb.parentNode.insertBefore(el, fb);
+    }
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function onAnswerSubmit(event) {
+    event.preventDefault();
+    if (!session || !session.current) return;
+    var cur = session.current;
+    if (cur.phase !== 'answering') return;
+    var input = document.getElementById('answerInput');
+    if (!input) return;
+    var raw = input.value;
+    if (!raw || !raw.trim()) {
+      setInlineError('Сначала впиши ответ в поле.');
+      input.focus();
+      return;
+    }
+    setInlineError('');
+    afterAttempt(isCorrect(cur.task, raw), undefined);
+  }
+
+  function onChoose(i, btn) {
+    if (!session || !session.current) return;
+    var cur = session.current;
+    if (cur.phase !== 'answering' || btn.disabled) return;
+    if (cur.chosenWrong.indexOf(i) !== -1) return;
+    afterAttempt(i === cur.task.answer, i);
+  }
+
+  function markWrongChoice(chosenIndex) {
+    if (chosenIndex === undefined || chosenIndex === null) return;
+    var cur = session.current;
+    if (cur.chosenWrong.indexOf(chosenIndex) === -1) cur.chosenWrong.push(chosenIndex);
+    var b = document.getElementById('opt-' + chosenIndex);
+    if (b) { b.disabled = true; b.classList.add('is-wrong'); }
+  }
+
+  function afterAttempt(correct, chosenIndex) {
+    var cur = session.current;
+    if (!cur) return;
+    if (correct) {
+      if (cur.attempts === 0) session.firstTry += 1;
+      finishTask(true);
+    } else if (cur.attempts === 0) {
+      cur.attempts = 1;
+      markWrongChoice(chosenIndex);
+      showWrongTry();
+    } else {
+      cur.attempts = 2;
+      markWrongChoice(chosenIndex);
+      finishTask(false);
+    }
+  }
+
+  function showWrongTry() {
+    var task = session.current.task;
+    var slot = document.getElementById('feedback');
+    slot.textContent = '';
+    var box = document.createElement('div');
+    box.className = 'feedback bad';
+    box.id = 'feedbackBox';
+    var title = document.createElement('strong');
