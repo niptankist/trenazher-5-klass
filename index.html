@@ -626,3 +626,180 @@
     { id: 'decimals', title: 'Десятичные дроби', desc: 'Сложение, вычитание, умножение, сравнение и округление', icon: '0,5', generators: [gDecAdd, gDecSub, gDecCompare, gDecMul, gDecRound] },
     { id: 'equations', title: 'Уравнения', desc: 'Как найти неизвестное слагаемое, уменьшаемое, множитель и делимое', icon: 'x = ?', generators: [gEqAdd, gEqSub, gEqMul, gEqDiv, gEqDec] },
     { id: 'geometry', title: 'Геометрия', desc: 'Периметр и площадь прямоугольника и квадрата', icon: '□', generators: [gGeomPerim, gGeomArea, gGeomSquarePerim, gGeomWidth, gGeomSquareSide] },
+    { id: 'percent', title: 'Проценты', desc: '1% и 10% от числа, несколько процентов, число по проценту', icon: '%', generators: [gPct1, gPct10, gPctP, gPctStory, gPctNumber] }
+  ];
+  function buildBaseQueue(genCount, size) {
+    var idxs = [];
+    for (var i = 0; i < size; i++) idxs.push(i % genCount);
+    shuffle(idxs);
+    return idxs.map(function (g) { return { genIndex: g, kind: 'base' }; });
+  }
+  /* LOGIC-END */
+/* ---------- Инициализация случайности (можно зафиксировать через ?seed=42) ---------- */
+  var initSeed = DEFAULT_SEED;
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var seedParam = params.get('seed');
+    if (seedParam && /^\d+$/.test(seedParam)) initSeed = Number(seedParam);
+  } catch (e) { /* без параметров */ }
+  if (initSeed !== null && initSeed !== undefined) rng = makeRng(initSeed);
+
+  /* ---------- Прогресс: localStorage + запасное хранение в памяти ---------- */
+  var STORAGE_KEY = 'trenazher5-state-v1';
+  var memoryState = null;
+  var BASE_SIZE = 8;
+  var MAX_REPEATS = 6;
+  var OPTION_LETTERS = ['А', 'Б', 'В', 'Г', 'Д'];
+
+  function defaultState() {
+    return { topics: {}, today: { date: '', solved: 0 }, streak: { last: '', days: 0 } };
+  }
+  function loadState() {
+    var s = null;
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) s = JSON.parse(raw);
+    } catch (e) { s = null; }
+    if (!s || typeof s !== 'object') s = memoryState || defaultState();
+    if (!s.topics || typeof s.topics !== 'object') s.topics = {};
+    if (!s.today || typeof s.today !== 'object') s.today = { date: '', solved: 0 };
+    if (!s.streak || typeof s.streak !== 'object') s.streak = { last: '', days: 0 };
+    memoryState = s;
+    return s;
+  }
+  function saveState() {
+    memoryState = state;
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* остаёмся в памяти */ }
+  }
+  var state = loadState();
+
+  function dateStr(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+  function todayStr() { return dateStr(new Date()); }
+  function yesterdayStr() { var d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); }
+  function plural(n, forms) {
+    var n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return forms[0];
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
+    return forms[2];
+  }
+  function ensureToday() {
+    var t = todayStr();
+    if (state.today.date !== t) { state.today.date = t; state.today.solved = 0; saveState(); }
+  }
+  function registerSolved() {
+    var t = todayStr();
+    if (state.today.date !== t) { state.today.date = t; state.today.solved = 0; }
+    state.today.solved += 1;
+    if (state.streak.last !== t) {
+      state.streak.days = state.streak.last === yesterdayStr() ? state.streak.days + 1 : 1;
+      state.streak.last = t;
+    }
+    saveState();
+    renderStatus();
+  }
+  function totalStars() {
+    var sum = 0;
+    TOPICS.forEach(function (t) {
+      var p = state.topics[t.id];
+      if (p && p.stars) sum += p.stars;
+    });
+    return sum;
+  }
+
+  /* ---------- Элементы ---------- */
+  var views = {
+    home: document.getElementById('viewHome'),
+    train: document.getElementById('viewTrain'),
+    result: document.getElementById('viewResult')
+  };
+  var topicGrid = document.getElementById('topicGrid');
+
+  function showView(name) {
+    Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
+  }
+  function renderStatus() {
+    ensureToday();
+    var solved = state.today.solved;
+    document.getElementById('todayChip').textContent = 'Сегодня: ' + solved + ' ' + plural(solved, ['задача', 'задачи', 'задач']);
+    var days = state.streak.days || 0;
+    document.getElementById('streakChip').textContent = days > 0 ? ('Серия: ' + days + ' ' + plural(days, ['день', 'дня', 'дней'])) : 'Серия: пока нет';
+    document.getElementById('totalStars').textContent = totalStars() + ' из ' + (TOPICS.length * 3);
+  }
+  function starText(n) {
+    return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n);
+  }
+
+  function renderHome() {
+    renderStatus();
+    topicGrid.textContent = '';
+    TOPICS.forEach(function (t) {
+      var prog = state.topics[t.id] || { stars: 0, best: 0, sessions: 0 };
+      var card = document.createElement('article');
+      card.className = 'topic-card';
+
+      var top = document.createElement('div'); top.className = 'topic-top';
+      var icon = document.createElement('span'); icon.className = 'topic-icon'; icon.setAttribute('aria-hidden', 'true'); icon.textContent = t.icon;
+      var stars = document.createElement('span'); stars.className = 'topic-stars'; stars.id = 'stars-' + t.id;
+      stars.setAttribute('aria-label', 'Звёзд: ' + prog.stars + ' из 3');
+      stars.setAttribute('role', 'img');
+      stars.textContent = starText(prog.stars);
+      top.appendChild(icon); top.appendChild(stars);
+
+      var h3 = document.createElement('h3'); h3.textContent = t.title;
+      var p = document.createElement('p'); p.className = 'topic-desc'; p.textContent = t.desc;
+      var meta = document.createElement('p'); meta.className = 'topic-meta'; meta.id = 'meta-' + t.id;
+      meta.textContent = prog.sessions > 0 ? ('Лучший результат: ' + prog.best + ' из ' + BASE_SIZE + ' с первой попытки') : 'Здесь ты ещё не тренировался';
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-dark topic-start';
+      btn.id = 'start-' + t.id;
+      btn.setAttribute('data-topic', t.id);
+      btn.textContent = prog.sessions > 0 ? 'Тренироваться ещё' : 'Начать тренировку';
+
+      card.appendChild(top); card.appendChild(h3); card.appendChild(p); card.appendChild(meta); card.appendChild(btn);
+      topicGrid.appendChild(card);
+    });
+  }
+
+  function goHome() {
+    session = null;
+    renderHome();
+    showView('home');
+    var h = document.getElementById('homeHeading');
+    if (h) h.focus({ preventScroll: true });
+  }
+
+  /* ---------- Тренировка ---------- */
+  var session = null;
+
+  function findTopic(id) {
+    for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].id === id) return TOPICS[i];
+    return null;
+  }
+
+  function startSession(topicId) {
+    var topic = findTopic(topicId);
+    if (!topic) return;
+    session = {
+      topic: topic,
+      queue: buildBaseQueue(topic.generators.length, BASE_SIZE),
+      pos: 0,
+      firstTry: 0,
+      repeatCount: 0,
+      wrongRules: [],
+      current: null
+    };
+    showView('train');
+    document.getElementById('trainTopic').textContent = topic.title;
+    renderTask();
+  }
+
+  function renderTask() {
+    var item = session.queue[session.pos];
+    var task = session.topic.generators[item.genIndex]();
+    session.current = { task: task, attempts: 0, phase: 'answering', chosenWrong: [] };
+
