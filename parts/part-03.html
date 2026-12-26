@@ -1,0 +1,151 @@
+  .result-score strong{font-size:2.7rem;color:var(--board);line-height:1}
+  .result-stars{font-size:2.4rem;letter-spacing:6px;color:#d9d2c0;line-height:1.1;margin:8px 0 4px}
+  .result-stars .star--on{color:#e8a91a}
+  .result-stars-text{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+  .result-note{color:var(--ink);font-size:1.02rem;margin-bottom:24px;max-width:52ch}
+  .result-rules-title{font-size:1.25rem;margin-bottom:10px}
+  .result-rules{margin:0 0 26px;padding:0 0 0 22px;display:grid;gap:8px;color:#3a4454;font-size:.96rem;max-width:60ch}
+  .result-rules .rule-ok{list-style:none;margin-left:-22px;color:#155e60;font-weight:700}
+  .result-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* Подвал */
+  .site-footer{background:var(--board-2);color:rgba(247,243,227,.78);padding:34px 0 30px;font-size:.88rem}
+  .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .footer-brand{display:flex;align-items:center;gap:12px;color:var(--chalk)}
+  .footer-brand .brand-mark{transform:none;box-shadow:inset 0 0 0 2px rgba(247,243,227,.35)}
+
+  /* Адаптив */
+  @media (max-width: 980px){
+    .hero-grid{grid-template-columns:1fr;padding:48px 24px 56px;gap:40px}
+    .hero-art{min-height:340px}
+  }
+  @media (max-width: 760px){
+    body{font-size:16px}
+    .topbar{position:static}
+    .topbar-row{padding:12px 24px}
+    .status-chips{margin-left:0;width:100%}
+    .section{padding:48px 0}
+    .hero-facts{grid-template-columns:1fr;gap:12px}
+    .hero-facts div{display:flex;align-items:baseline;gap:10px}
+    .hero-facts strong{font-size:1.08rem;white-space:nowrap}
+    .hero-facts span{margin-top:0}
+    .sheet{width:min(300px,88%);padding:24px 22px 20px}
+    .sheet-list{font-size:1.02rem}
+    .task-card{padding:24px 20px 22px}
+    .result-card{padding:28px 22px 26px}
+    .options{grid-template-columns:1fr}
+    .answer-form{flex-direction:column}
+    .train-info{text-align:left;margin-left:0}
+    .result-actions .btn{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <button type="button" class="brand" id="brandHome" aria-label="Тренажёр для пятиклассника — на главную">
+      <span class="brand-mark" aria-hidden="true">×÷</span>
+      <span>
+        <span class="brand-name">Тренажёр · 5 класс</span>
+        <span class="brand-sub">математика · 6 тем</span>
+      </span>
+    </button>
+    <div class="status-chips" aria-label="Твой прогресс">
+      <span class="chip" id="todayChip">Сегодня: 0 задач</span>
+      <span class="chip" id="streakChip">Серия: пока нет</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ГЛАВНЫЙ ЭКРАН: выбор темы -->
+  <section class="view" id="viewHome">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-badge">Математика · 5 класс · 6 тем</span>
+          <h1 id="homeHeading" tabindex="-1">Тренажёр для <em>пятиклассника</em></h1>
+          <p class="hero-lead">Выбери тему и реши 8 задач. Ошибся — не страшно: тренажёр объяснит правило, даст вторую попытку и покажет, что повторить.</p>
+          <div class="hero-facts">
+            <div><strong>6 тем</strong><span>школьной программы 5 класса</span></div>
+            <div><strong>8 задач</strong><span>в одной тренировке</span></div>
+            <div><strong>Без таймера</strong><span>и без оценок</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hero-doodles" viewBox="0 0 460 460" focusable="false" role="presentation">
+            <g fill="none" stroke="rgba(247,243,227,.3)" stroke-width="3" stroke-linecap="round">
+              <circle cx="230" cy="230" r="212" stroke-dasharray="3 14"/>
+              <path d="M44 398 l34 -56 l34 56 z"/>
+              <rect x="362" y="48" width="56" height="56" rx="6" transform="rotate(8 390 76)"/>
+              <path d="M28 150 q24 -28 48 0 t48 0"/>
+              <path d="M336 384 q24 -28 48 0 t48 0"/>
+            </g>
+            <g fill="rgba(247,243,227,.34)" font-family="Georgia, serif" font-size="25">
+              <text x="14" y="96">P = 2(a + b)</text>
+              <text x="352" y="168">¾</text>
+              <text x="18" y="332">15%</text>
+              <text x="330" y="420">x = ?</text>
+            </g>
+          </svg>
+          <span class="sticker">Тренировка № 1</span>
+          <div class="sheet">
+            <p class="sheet-tag">Моя тренировка</p>
+            <ul class="sheet-list">
+              <li><span>3/4 + 1/4</span><span class="ok">верно ✓</span></li>
+              <li><span>x + 5 = 12</span><span class="ok">верно ✓</span></li>
+              <li><span>0,4 + 0,35</span><span class="ok">0,75 ✓</span></li>
+              <li><span>2,5 · 4</span><span class="ok">10 ✓</span></li>
+            </ul>
+            <div class="sheet-stars"><span>★★★</span><small>звезды за тему</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap section">
+      <div class="section-head">
+        <h2>Выбери тему</h2>
+        <p>Три звезды дают, если решил 7 или 8 задач с первой попытки. Лучший результат по теме сохраняется.</p>
+      </div>
+      <div class="topics" id="topicGrid"></div>
+      <div class="home-foot">
+        <span class="stars-total">Собрано звёзд: <strong id="totalStars">0 из 18</strong></span>
+        <button type="button" class="btn-link" id="resetBtn">Сбросить прогресс</button>
+      </div>
+    </div>
+
+    <div class="wrap section how">
+      <h2>Как устроена тренировка</h2>
+      <ol class="how-list">
+        <li><strong>1. Выбери тему</strong><span>В тренировке 8 задач — по одному-два задания каждого вида из этой темы.</span></li>
+        <li><strong>2. Решай в своём темпе</strong><span>Времени не отмеряем. Ошибся — увидишь правило и получишь вторую попытку.</span></li>
+        <li><strong>3. Посмотри результат</strong><span>Звёзды за тему, правила, которые стоит повторить, и кнопка «Ещё тренировка».</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ЭКРАН ТРЕНИРОВКИ -->
+  <section class="view" id="viewTrain" hidden>
+    <div class="wrap train-wrap">
+      <div class="train-head">
+        <button type="button" class="btn-back" id="backHome">← Все темы</button>
+        <span class="repeat-badge" id="repeatBadge" hidden>Повторение</span>
+        <div class="train-info">
+          <span class="train-topic" id="trainTopic">Тема</span>
+          <span class="train-progress" id="taskProgress">Задача 1 из 8</span>
+        </div>
+      </div>
+      <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+      <div class="task-card" id="taskCard"></div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН РЕЗУЛЬТАТА -->
+  <section class="view" id="viewResult" hidden>
