@@ -1,0 +1,89 @@
+    var xT = ri(11, 59), aT = ri(11, 39), bT = xT + aT;
+    return { kind: 'number', prompt: 'Решите уравнение: x + ' + dec(aT / 10) + ' = ' + dec(bT / 10), answer: xT / 10, placeholder: 'Например: 3,4',
+      rule: 'Чтобы найти неизвестное слагаемое, нужно из суммы вычесть известное слагаемое.',
+      explain: 'x = ' + dec(bT / 10) + ' − ' + dec(aT / 10) + ' = ' + dec(xT / 10) + '. Проверка: ' + dec(xT / 10) + ' + ' + dec(aT / 10) + ' = ' + dec(bT / 10) + '.' };
+  }
+
+  /* --- Тема 5. Геометрия --- */
+  function gGeomPerim() {
+    var a = ri(3, 12), b = ri(2, 10), p = 2 * (a + b);
+    return { kind: 'number', prompt: 'Найдите периметр прямоугольника со сторонами ' + a + ' см и ' + b + ' см. Ответ выразите в сантиметрах.', answer: p, placeholder: 'Например: 24',
+      rule: 'Периметр прямоугольника равен сумме длин всех его сторон: P = 2 · (a + b).',
+      explain: 'P = 2 · (' + a + ' + ' + b + ') = 2 · ' + (a + b) + ' = ' + p + ' (см).' };
+  }
+  function gGeomArea() {
+    var a = ri(3, 12), b = ri(2, 10), s = a * b;
+    return { kind: 'number', prompt: 'Найдите площадь прямоугольника со сторонами ' + a + ' см и ' + b + ' см. Ответ выразите в квадратных сантиметрах.', answer: s, placeholder: 'Например: 18',
+      rule: 'Площадь прямоугольника равна произведению его длины и ширины: S = a · b.',
+      explain: 'S = ' + a + ' · ' + b + ' = ' + s + ' (см²).' };
+  }
+  function gGeomSquarePerim() {
+    var a = ri(3, 12), p = 4 * a;
+    return { kind: 'number', prompt: 'Найдите периметр квадрата со стороной ' + a + ' см. Ответ выразите в сантиметрах.', answer: p, placeholder: 'Например: 20',
+      rule: 'У квадрата все четыре стороны равны, поэтому P = 4 · a.',
+      explain: 'P = 4 · ' + a + ' = ' + p + ' (см).' };
+  }
+  function gGeomWidth() {
+    var b = ri(2, 9), a = ri(b + 1, 12), s = a * b;
+    return { kind: 'number', prompt: 'Площадь прямоугольника равна ' + s + ' см², а его длина — ' + a + ' см. Найдите ширину прямоугольника. Ответ выразите в сантиметрах.', answer: b, placeholder: 'Например: 5',
+      rule: 'Чтобы найти неизвестную сторону прямоугольника, разделите площадь на известную сторону.',
+      explain: 'Ширина · ' + a + ' = ' + s + ', значит, ширина = ' + s + ' : ' + a + ' = ' + b + ' (см).' };
+  }
+  function gGeomSquareSide() {
+    var a = ri(3, 12), p = 4 * a;
+    return { kind: 'number', prompt: 'Периметр квадрата равен ' + p + ' см. Найдите сторону квадрата. Ответ выразите в сантиметрах.', answer: a, placeholder: 'Например: 6',
+      rule: 'Чтобы найти сторону квадрата, разделите его периметр на 4.',
+      explain: 'Сторона = ' + p + ' : 4 = ' + a + ' (см).' };
+  }
+
+  /* --- Тема 6. Проценты --- */
+  function gPct1() {
+    var n = pick([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]), ans = n / 100;
+    return { kind: 'number', prompt: 'Найдите 1% от числа ' + n + '.', answer: ans, placeholder: 'Например: 4',
+      rule: '1% — это сотая часть числа. Чтобы найти 1% от числа, разделите его на 100.',
+      explain: n + ' : 100 = ' + ans + '.' };
+  }
+  function gPct10() {
+    var n = ri(2, 90) * 10, ans = n / 10;
+    return { kind: 'number', prompt: 'Найдите 10% от числа ' + n + '.', answer: ans, placeholder: 'Например: 7',
+      rule: '10% — это десятая часть числа. Чтобы найти 10% от числа, разделите его на 10.',
+      explain: n + ' : 10 = ' + ans + '.' };
+  }
+  function gPctP() {
+    var p = pick([20, 25, 50]), n = pick([200, 300, 400, 500, 600, 800]), ans = n * p / 100;
+    return { kind: 'number', prompt: 'Найдите ' + p + '% от числа ' + n + '.', answer: ans, placeholder: 'Например: 60',
+      rule: 'Чтобы найти несколько процентов от числа, сначала найдите 1% (разделите число на 100), а затем умножьте на количество процентов.',
+      explain: '1% от ' + n + ' — это ' + (n / 100) + '. Умножим на ' + p + ': ' + (n / 100) + ' · ' + p + ' = ' + ans + '.' };
+  }
+  function gPctStory() {
+    var p = pick([10, 20, 25, 50]);
+    if (rnd() < 0.5) {
+      var total = pick([200, 300, 400, 500]), read = total * p / 100;
+      return { kind: 'number', prompt: 'В книге ' + total + ' страниц. Ученик прочитал ' + p + '% книги. Сколько страниц он прочитал?', answer: read, placeholder: 'Например: 60',
+        rule: 'Чтобы найти несколько процентов от числа, сначала найдите 1% (разделите число на 100), а затем умножьте на количество процентов.',
+        explain: '1% от ' + total + ' — это ' + (total / 100) + ' страниц. ' + p + '% — это ' + (total / 100) + ' · ' + p + ' = ' + read + ' страниц.' };
+    }
+    var price = pick([200, 400, 500, 600, 800, 1000]), disc = price * p / 100;
+    return { kind: 'number', prompt: 'Товар стоит ' + price + ' рублей. Скидка составляет ' + p + '%. Сколько рублей составляет скидка?', answer: disc, placeholder: 'Например: 80',
+      rule: 'Чтобы найти несколько процентов от числа, сначала найдите 1% (разделите число на 100), а затем умножьте на количество процентов.',
+      explain: '1% от ' + price + ' — это ' + (price / 100) + ' руб. Умножим на ' + p + ': ' + (price / 100) + ' · ' + p + ' = ' + disc + ' руб.' };
+  }
+  function gPctNumber() {
+    if (rnd() < 0.5) {
+      var n1 = ri(2, 9), ans1 = n1 * 100;
+      return { kind: 'number', prompt: 'Найдите число, 1% которого равен ' + n1 + '.', answer: ans1, placeholder: 'Например: 300',
+        rule: 'Чтобы найти число по его проценту, сначала найдите 1% (разделите число на количество процентов), а затем умножьте на 100.',
+        explain: '1% числа равен ' + n1 + ', значит, всё число в 100 раз больше: ' + n1 + ' · 100 = ' + ans1 + '.' };
+    }
+    var n2 = ri(2, 40), ans2 = n2 * 10;
+    return { kind: 'number', prompt: 'Найдите число, 10% которого равны ' + n2 + '.', answer: ans2, placeholder: 'Например: 70',
+      rule: 'Чтобы найти число по его проценту, сначала найдите 1% (разделите число на количество процентов), а затем умножьте на 100.',
+      explain: '10% числа равны ' + n2 + ', значит, всё число в 10 раз больше: ' + n2 + ' · 10 = ' + ans2 + '.' };
+  }
+
+  var TOPICS = [
+    { id: 'natural', title: 'Натуральные числа', desc: 'Порядок действий, примеры с умножением и делением', icon: '123', generators: [gNatMulAdd, gNatDivAdd, gNatParen, gNatMulSub, gNatOrder] },
+    { id: 'fractions', title: 'Обыкновенные дроби', desc: 'Сравнение, сложение и вычитание дробей, смешанные числа', icon: '¾', generators: [gFracCompare, gFracAdd, gFracSub, gFracMixed, gFracProper] },
+    { id: 'decimals', title: 'Десятичные дроби', desc: 'Сложение, вычитание, умножение, сравнение и округление', icon: '0,5', generators: [gDecAdd, gDecSub, gDecCompare, gDecMul, gDecRound] },
+    { id: 'equations', title: 'Уравнения', desc: 'Как найти неизвестное слагаемое, уменьшаемое, множитель и делимое', icon: 'x = ?', generators: [gEqAdd, gEqSub, gEqMul, gEqDiv, gEqDec] },
+    { id: 'geometry', title: 'Геометрия', desc: 'Периметр и площадь прямоугольника и квадрата', icon: '□', generators: [gGeomPerim, gGeomArea, gGeomSquarePerim, gGeomWidth, gGeomSquareSide] },
