@@ -993,3 +993,193 @@
     box.className = 'feedback bad';
     box.id = 'feedbackBox';
     var title = document.createElement('strong');
+    title.id = 'feedbackTitle';
+    title.textContent = 'Пока неверно. Попробуй ещё раз!';
+    var body = document.createElement('span');
+    body.id = 'feedbackText';
+    body.textContent = 'Правило: ' + task.rule;
+    box.appendChild(title); box.appendChild(body);
+    slot.appendChild(box);
+    if (task.kind !== 'choice') {
+      var input = document.getElementById('answerInput');
+      if (input) { input.focus(); input.select(); }
+    }
+  }
+
+  function finishTask(solved) {
+    var cur = session.current, task = cur.task, item = session.queue[session.pos];
+    cur.phase = 'done';
+
+    if (task.kind === 'choice') {
+      var opts = document.querySelectorAll('#taskCard .option');
+      Array.prototype.forEach.call(opts, function (b) { b.disabled = true; });
+      var correctBtn = document.getElementById('opt-' + task.answer);
+      if (correctBtn) correctBtn.classList.add('is-correct');
+    } else {
+      var input = document.getElementById('answerInput');
+      var checkBtn = document.getElementById('checkBtn');
+      if (input) input.disabled = true;
+      if (checkBtn) checkBtn.disabled = true;
+      setInlineError('');
+    }
+
+    var queuedRepeat = false;
+    if (solved) {
+      if (item.kind === 'base') registerSolved();
+    } else if (item.kind === 'base' && session.repeatCount < MAX_REPEATS) {
+      session.queue.push({ genIndex: item.genIndex, kind: 'repeat' });
+      session.repeatCount += 1;
+      queuedRepeat = true;
+    }
+
+    if ((!solved || cur.attempts >= 1) && session.wrongRules.indexOf(task.rule) === -1) {
+      session.wrongRules.push(task.rule);
+    }
+
+    var slot = document.getElementById('feedback');
+    slot.textContent = '';
+    var box = document.createElement('div');
+    box.className = 'feedback ' + (solved ? 'good' : 'bad');
+    box.id = 'feedbackBox';
+    var title = document.createElement('strong');
+    title.id = 'feedbackTitle';
+    title.textContent = solved ? 'Верно!' : 'Правильный ответ: ' + answerText(task);
+    var body = document.createElement('span');
+    body.id = 'feedbackText';
+    body.textContent = task.explain;
+    box.appendChild(title); box.appendChild(body);
+    if (queuedRepeat) {
+      var note = document.createElement('span');
+      note.className = 'feedback-note';
+      note.id = 'feedbackNote';
+      note.textContent = 'В конце тренировки будет ещё одна похожая задача.';
+      box.appendChild(note);
+    }
+    slot.appendChild(box);
+
+    var actions = document.getElementById('taskActions');
+    actions.textContent = '';
+    var next = document.createElement('button');
+    next.type = 'button';
+    next.id = 'nextBtn';
+    next.className = 'btn btn-sun';
+    next.textContent = 'Дальше';
+    next.addEventListener('click', nextTask);
+    actions.appendChild(next);
+    next.focus();
+
+    document.getElementById('progressFill').style.width = Math.round(((session.pos + 1) / session.queue.length) * 100) + '%';
+  }
+
+  function nextTask() {
+    if (!session) return;
+    session.pos += 1;
+    if (session.pos >= session.queue.length) finishSession();
+    else renderTask();
+  }
+
+  function finishSession() {
+    var topic = session.topic, ft = session.firstTry;
+    var stars = ft >= 7 ? 3 : (ft >= 5 ? 2 : (ft >= 3 ? 1 : 0));
+
+    var prog = state.topics[topic.id] || { stars: 0, best: 0, sessions: 0 };
+    prog.sessions += 1;
+    if (stars > prog.stars) prog.stars = stars;
+    if (ft > prog.best) prog.best = ft;
+    state.topics[topic.id] = prog;
+    saveState();
+    renderStatus();
+
+    document.getElementById('resultTopic').textContent = 'Тема: ' + topic.title;
+    document.getElementById('resultScore').textContent = ft + ' из ' + BASE_SIZE;
+
+    var starsEl = document.getElementById('resultStars');
+    starsEl.textContent = '';
+    for (var i = 0; i < 3; i++) {
+      var s = document.createElement('span');
+      s.className = 'star' + (i < stars ? ' star--on' : '');
+      s.textContent = '★';
+      s.setAttribute('aria-hidden', 'true');
+      starsEl.appendChild(s);
+    }
+    starsEl.setAttribute('aria-label', 'Звёзд: ' + stars + ' из 3');
+    document.getElementById('resultStarsText').textContent = 'Звёзд за тему: ' + stars + ' из 3 (сохраняется лучший результат)';
+
+    var note = document.getElementById('resultNote');
+    if (stars === 3) note.textContent = 'Отлично! Тема освоена — можно переходить к следующей.';
+    else if (stars === 2) note.textContent = 'Хороший результат! Ещё немного практики — и будет отлично.';
+    else if (stars === 1) note.textContent = 'Неплохо! Повтори правила ниже и попробуй ещё раз — станет легче.';
+    else note.textContent = 'Не сдавайся: разбери правила ниже и пройди тренировку снова.';
+
+    var rulesEl = document.getElementById('resultRules');
+    rulesEl.textContent = '';
+    if (session.wrongRules.length === 0) {
+      var ok = document.createElement('li');
+      ok.className = 'rule-ok';
+      ok.textContent = 'Ни одной ошибки — все правила ты знаешь!';
+      rulesEl.appendChild(ok);
+    } else {
+      session.wrongRules.forEach(function (r) {
+        var li = document.createElement('li');
+        li.textContent = r;
+        rulesEl.appendChild(li);
+      });
+    }
+
+    document.getElementById('resultAgain').setAttribute('data-topic', topic.id);
+    showView('result');
+    var heading = document.getElementById('resultTitle');
+    if (heading) heading.focus({ preventScroll: true });
+  }
+
+  /* ---------- События интерфейса ---------- */
+  document.getElementById('brandHome').addEventListener('click', goHome);
+  document.getElementById('backHome').addEventListener('click', goHome);
+  document.getElementById('resultHome').addEventListener('click', goHome);
+  document.getElementById('resultAgain').addEventListener('click', function () {
+    var id = session ? session.topic.id : this.getAttribute('data-topic');
+    startSession(id);
+  });
+
+  topicGrid.addEventListener('click', function (event) {
+    var target = event.target;
+    while (target && target !== topicGrid && !(target.classList && target.classList.contains('topic-start'))) {
+      target = target.parentNode;
+    }
+    if (!target || target === topicGrid) return;
+    var topicId = target.getAttribute('data-topic');
+    if (topicId) startSession(topicId);
+  });
+
+  var resetArmed = false, resetTimer = null;
+  var resetBtn = document.getElementById('resetBtn');
+  resetBtn.addEventListener('click', function () {
+    if (!resetArmed) {
+      resetArmed = true;
+      resetBtn.textContent = 'Нажми ещё раз, чтобы сбросить';
+      resetBtn.classList.add('is-armed');
+      resetTimer = setTimeout(function () {
+        resetArmed = false;
+        resetBtn.textContent = 'Сбросить прогресс';
+        resetBtn.classList.remove('is-armed');
+      }, 5000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetArmed = false;
+    state = defaultState();
+    memoryState = state;
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) { /* память */ }
+    renderHome();
+    resetBtn.textContent = 'Прогресс сброшен';
+    resetBtn.classList.remove('is-armed');
+    setTimeout(function () { resetBtn.textContent = 'Сбросить прогресс'; }, 2500);
+  });
+
+  /* ---------- Старт ---------- */
+  renderHome();
+  showView('home');
+})();
+</script>
+</body>
+</html>
