@@ -75,3 +75,231 @@
   .sheet{position:relative;width:min(320px,88%);background:#fffdf6;color:var(--ink);border-radius:8px;padding:26px 26px 22px;transform:rotate(-2.5deg);box-shadow:0 34px 60px -22px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.06)}
   .sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:repeating-linear-gradient(180deg,var(--coral) 0 22px,transparent 22px 32px);border-radius:8px 0 0 8px;opacity:.55}
   .sheet-tag{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:14px}
+  .sheet-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-family:var(--font-display);font-size:1.12rem}
+  .sheet-list li{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .sheet-list .ok{color:var(--teal);font-family:var(--font-body);font-weight:800;font-size:.85rem;white-space:nowrap}
+  .sheet-stars{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(28,36,48,.22);display:flex;align-items:center;justify-content:space-between;font-size:1.35rem;color:#d9a514;letter-spacing:3px}
+  .sheet-stars small{font-family:var(--font-body);font-size:.8rem;color:var(--muted);letter-spacing:0;font-weight:600}
+  .sticker{position:absolute;top:-14px;right:8px;background:var(--sun);color:#23200c;font-weight:800;font-size:.9rem;padding:7px 13px;border-radius:4px;transform:rotate(5deg);box-shadow:0 8px 16px -8px rgba(0,0,0,.45)}
+
+  /* Карточки тем */
+  .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .topic-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 24px 22px;transition:transform .18s ease,box-shadow .18s ease}
+  .topic-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .topic-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .topic-icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:1.12rem;background:#eaf3ef;color:var(--board)}
+  .topic-card:nth-child(2) .topic-icon{background:#fdf1dc;color:#8a5a00}
+  .topic-card:nth-child(3) .topic-icon{background:#e6f1f2;color:#155e60}
+  .topic-card:nth-child(4) .topic-icon{background:#fdeae3;color:#a23c1f}
+  .topic-card:nth-child(5) .topic-icon{background:#eef0e2;color:#4c5a16}
+  .topic-card:nth-child(6) .topic-icon{background:#efeaf7;color:#4b3a86}
+  .topic-stars{font-size:1.2rem;letter-spacing:2px;color:#d9a514;white-space:nowrap}
+  .topic-card h3{font-size:1.24rem;margin-bottom:6px}
+  .topic-desc{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+  .topic-meta{font-size:.84rem;color:var(--muted);margin-bottom:16px;margin-top:auto}
+  .topic-start{align-self:flex-start}
+  .home-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}
+  .stars-total{font-size:.95rem;color:var(--muted)}
+  .stars-total strong{color:var(--ink)}
+  .how{padding-top:8px}
+  .how h2{font-size:clamp(1.5rem,2.8vw,2rem);margin-bottom:22px}
+  .how-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .how-list li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .how-list strong{display:block;font-family:var(--font-display);font-size:1.12rem;margin-bottom:6px}
+  .how-list span{color:var(--muted);font-size:.93rem}
+
+  /* Тренировка */
+  .train-wrap{padding-top:28px;padding-bottom:64px;max-width:820px}
+  .train-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .btn-back{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:.9rem;font-weight:700;color:var(--board);cursor:pointer;min-height:44px}
+  .btn-back:hover{background:#f1ede0}
+  .train-info{display:flex;flex-direction:column;margin-left:auto;text-align:right;line-height:1.25}
+  .train-topic{font-weight:800;font-size:1rem}
+  .train-progress{font-size:.86rem;color:var(--muted);font-weight:600}
+  .repeat-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:#fdeae3;color:#a23c1f;font-size:.8rem;font-weight:800}
+  .progress-bar{height:10px;border-radius:999px;background:#ece5d5;overflow:hidden;margin-bottom:22px}
+  .progress-bar span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--sun));transition:width .3s ease}
+  .task-card{background:var(--card);border-radius:22px;padding:32px 32px 28px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .task-prompt{font-family:var(--font-display);font-size:clamp(1.3rem,2.6vw,1.65rem);line-height:1.32;margin-bottom:22px}
+  .answer-form{display:flex;gap:12px;align-items:stretch}
+  .answer-input{flex:1;min-width:0;font:inherit;font-size:1.15rem;font-weight:700;color:var(--ink);background:#fbf8f0;border:2px solid rgba(28,36,48,.18);border-radius:14px;padding:12px 16px;min-height:54px}
+  .answer-input::placeholder{color:#9099a6;font-weight:500;font-size:1rem}
+  .answer-input:focus{outline:none;border-color:var(--board);background:#fff;box-shadow:0 0 0 4px rgba(31,77,62,.12)}
+  .answer-input:disabled{background:#f1ede2;color:var(--ink);opacity:1}
+  .answer-hint{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .inline-error{margin-top:10px;font-size:.9rem;font-weight:700;color:#a23c1f}
+  .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#f6f1e4;border:2px solid rgba(28,36,48,.13);border-radius:14px;padding:13px 16px;font:inherit;font-size:1.02rem;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease;min-height:52px}
+  .option:hover:not(:disabled){border-color:var(--board);transform:translateY(-1px)}
+  .option:disabled{cursor:default}
+  .option .letter{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;background:#fff;border:2px solid rgba(28,36,48,.2);color:var(--ink)}
+  .option.is-correct{background:#e2f3ec;border-color:var(--teal)}
+  .option.is-correct .letter{background:var(--teal);border-color:var(--teal);color:#fff}
+  .option.is-wrong{background:#fde9e2;border-color:var(--coral)}
+  .option.is-wrong .letter{background:var(--coral);border-color:var(--coral);color:#fff}
+  .feedback{margin-top:18px;padding:16px 18px;border-radius:14px;background:#f2f6f3;border-left:5px solid var(--teal);font-size:.97rem}
+  .feedback.bad{background:#fdf1ec;border-left-color:var(--coral)}
+  .feedback strong{display:block;font-size:1.04rem;margin-bottom:3px}
+  .feedback.bad strong{color:#a23c1f}
+  .feedback.good strong{color:#155e60}
+  .feedback-note{display:block;margin-top:8px;font-weight:700;color:#a23c1f}
+  #taskActions{margin-top:16px}
+  #taskActions .btn{min-width:150px}
+
+  /* Результат */
+  .result-wrap{padding-top:40px;padding-bottom:70px;max-width:760px}
+  .result-card{background:var(--card);border-radius:24px;padding:38px 36px 34px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .result-kicker{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .result-title{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:16px}
+  .result-score{font-family:var(--font-display);font-size:1.35rem;margin-bottom:10px}
+  .result-score strong{font-size:2.7rem;color:var(--board);line-height:1}
+  .result-stars{font-size:2.4rem;letter-spacing:6px;color:#d9d2c0;line-height:1.1;margin:8px 0 4px}
+  .result-stars .star--on{color:#e8a91a}
+  .result-stars-text{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+  .result-note{color:var(--ink);font-size:1.02rem;margin-bottom:24px;max-width:52ch}
+  .result-rules-title{font-size:1.25rem;margin-bottom:10px}
+  .result-rules{margin:0 0 26px;padding:0 0 0 22px;display:grid;gap:8px;color:#3a4454;font-size:.96rem;max-width:60ch}
+  .result-rules .rule-ok{list-style:none;margin-left:-22px;color:#155e60;font-weight:700}
+  .result-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* Подвал */
+  .site-footer{background:var(--board-2);color:rgba(247,243,227,.78);padding:34px 0 30px;font-size:.88rem}
+  .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .footer-brand{display:flex;align-items:center;gap:12px;color:var(--chalk)}
+  .footer-brand .brand-mark{transform:none;box-shadow:inset 0 0 0 2px rgba(247,243,227,.35)}
+
+  /* Адаптив */
+  @media (max-width: 980px){
+    .hero-grid{grid-template-columns:1fr;padding:48px 24px 56px;gap:40px}
+    .hero-art{min-height:340px}
+  }
+  @media (max-width: 760px){
+    body{font-size:16px}
+    .topbar{position:static}
+    .topbar-row{padding:12px 24px}
+    .status-chips{margin-left:0;width:100%}
+    .section{padding:48px 0}
+    .hero-facts{grid-template-columns:1fr;gap:12px}
+    .hero-facts div{display:flex;align-items:baseline;gap:10px}
+    .hero-facts strong{font-size:1.08rem;white-space:nowrap}
+    .hero-facts span{margin-top:0}
+    .sheet{width:min(300px,88%);padding:24px 22px 20px}
+    .sheet-list{font-size:1.02rem}
+    .task-card{padding:24px 20px 22px}
+    .result-card{padding:28px 22px 26px}
+    .options{grid-template-columns:1fr}
+    .answer-form{flex-direction:column}
+    .train-info{text-align:left;margin-left:0}
+    .result-actions .btn{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <button type="button" class="brand" id="brandHome" aria-label="Тренажёр для пятиклассника — на главную">
+      <span class="brand-mark" aria-hidden="true">×÷</span>
+      <span>
+        <span class="brand-name">Тренажёр · 5 класс</span>
+        <span class="brand-sub">математика · 6 тем</span>
+      </span>
+    </button>
+    <div class="status-chips" aria-label="Твой прогресс">
+      <span class="chip" id="todayChip">Сегодня: 0 задач</span>
+      <span class="chip" id="streakChip">Серия: пока нет</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ГЛАВНЫЙ ЭКРАН: выбор темы -->
+  <section class="view" id="viewHome">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-badge">Математика · 5 класс · 6 тем</span>
+          <h1 id="homeHeading" tabindex="-1">Тренажёр для <em>пятиклассника</em></h1>
+          <p class="hero-lead">Выбери тему и реши 8 задач. Ошибся — не страшно: тренажёр объяснит правило, даст вторую попытку и покажет, что повторить.</p>
+          <div class="hero-facts">
+            <div><strong>6 тем</strong><span>школьной программы 5 класса</span></div>
+            <div><strong>8 задач</strong><span>в одной тренировке</span></div>
+            <div><strong>Без таймера</strong><span>и без оценок</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hero-doodles" viewBox="0 0 460 460" focusable="false" role="presentation">
+            <g fill="none" stroke="rgba(247,243,227,.3)" stroke-width="3" stroke-linecap="round">
+              <circle cx="230" cy="230" r="212" stroke-dasharray="3 14"/>
+              <path d="M44 398 l34 -56 l34 56 z"/>
+              <rect x="362" y="48" width="56" height="56" rx="6" transform="rotate(8 390 76)"/>
+              <path d="M28 150 q24 -28 48 0 t48 0"/>
+              <path d="M336 384 q24 -28 48 0 t48 0"/>
+            </g>
+            <g fill="rgba(247,243,227,.34)" font-family="Georgia, serif" font-size="25">
+              <text x="14" y="96">P = 2(a + b)</text>
+              <text x="352" y="168">¾</text>
+              <text x="18" y="332">15%</text>
+              <text x="330" y="420">x = ?</text>
+            </g>
+          </svg>
+          <span class="sticker">Тренировка № 1</span>
+          <div class="sheet">
+            <p class="sheet-tag">Моя тренировка</p>
+            <ul class="sheet-list">
+              <li><span>3/4 + 1/4</span><span class="ok">верно ✓</span></li>
+              <li><span>x + 5 = 12</span><span class="ok">верно ✓</span></li>
+              <li><span>0,4 + 0,35</span><span class="ok">0,75 ✓</span></li>
+              <li><span>2,5 · 4</span><span class="ok">10 ✓</span></li>
+            </ul>
+            <div class="sheet-stars"><span>★★★</span><small>звезды за тему</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap section">
+      <div class="section-head">
+        <h2>Выбери тему</h2>
+        <p>Три звезды дают, если решил 7 или 8 задач с первой попытки. Лучший результат по теме сохраняется.</p>
+      </div>
+      <div class="topics" id="topicGrid"></div>
+      <div class="home-foot">
+        <span class="stars-total">Собрано звёзд: <strong id="totalStars">0 из 18</strong></span>
+        <button type="button" class="btn-link" id="resetBtn">Сбросить прогресс</button>
+      </div>
+    </div>
+
+    <div class="wrap section how">
+      <h2>Как устроена тренировка</h2>
+      <ol class="how-list">
+        <li><strong>1. Выбери тему</strong><span>В тренировке 8 задач — по одному-два задания каждого вида из этой темы.</span></li>
+        <li><strong>2. Решай в своём темпе</strong><span>Времени не отмеряем. Ошибся — увидишь правило и получишь вторую попытку.</span></li>
+        <li><strong>3. Посмотри результат</strong><span>Звёзды за тему, правила, которые стоит повторить, и кнопка «Ещё тренировка».</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ЭКРАН ТРЕНИРОВКИ -->
+  <section class="view" id="viewTrain" hidden>
+    <div class="wrap train-wrap">
+      <div class="train-head">
+        <button type="button" class="btn-back" id="backHome">← Все темы</button>
+        <span class="repeat-badge" id="repeatBadge" hidden>Повторение</span>
+        <div class="train-info">
+          <span class="train-topic" id="trainTopic">Тема</span>
+          <span class="train-progress" id="taskProgress">Задача 1 из 8</span>
+        </div>
+      </div>
+      <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+      <div class="task-card" id="taskCard"></div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН РЕЗУЛЬТАТА -->
+  <section class="view" id="viewResult" hidden>
