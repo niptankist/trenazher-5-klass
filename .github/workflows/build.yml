@@ -12,6 +12,7 @@ on:
       - '.github/scripts/add-hist.py'
       - '.github/scripts/add-inf.py'
       - '.github/scripts/add-mus.py'
+      - '.github/scripts/add-eng.py'
   workflow_dispatch:
 
 permissions:
@@ -52,6 +53,10 @@ jobs:
         run: |
           cat parts/mus.gz.* | gunzip > /tmp/mus.js
           python3 .github/scripts/add-mus.py /tmp/mus.js
+      - name: Добавить предмет «Английский язык»
+        run: |
+          cat parts/eng.gz.* | gunzip > /tmp/eng.js
+          python3 .github/scripts/add-eng.py /tmp/eng.js
       - name: Собрать README
         run: cat parts/readme.gz.* | gunzip > README.md
       - name: Собрать vpr.html
