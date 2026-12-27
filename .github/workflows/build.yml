@@ -6,6 +6,7 @@ on:
     paths:
       - 'parts/**'
       - '.github/workflows/build.yml'
+      - '.github/scripts/add-vpr-link.py'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +25,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Собрать index.html
         run: cat parts/site.gz.* | gunzip > index.html
+      - name: Добавить ссылку на страницу ВПР
+        run: python3 .github/scripts/add-vpr-link.py
       - name: Собрать vpr.html
         run: |
           if ls parts/vpr.gz.* >/dev/null 2>&1; then
