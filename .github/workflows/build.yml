@@ -42,6 +42,8 @@ jobs:
         run: |
           cat parts/hist.gz.* | gunzip > /tmp/hist.js
           python3 .github/scripts/add-hist.py /tmp/hist.js
+      - name: Собрать README
+        run: cat parts/readme.gz.* | gunzip > README.md
       - name: Собрать vpr.html
         run: |
           if ls parts/vpr.gz.* >/dev/null 2>&1; then
@@ -51,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add index.html README.md
           if [ -f vpr.html ]; then git add vpr.html; fi
           if git diff --cached --quiet; then
             echo "Страницы не изменились"
