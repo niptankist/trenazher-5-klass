@@ -8,6 +8,7 @@ on:
       - '.github/workflows/build.yml'
       - '.github/scripts/add-vpr-link.py'
       - '.github/scripts/add-bio.py'
+      - '.github/scripts/add-geo.py'
   workflow_dispatch:
 
 permissions:
@@ -32,6 +33,10 @@ jobs:
         run: |
           cat parts/bio.gz.* | gunzip > /tmp/bio.js
           python3 .github/scripts/add-bio.py /tmp/bio.js
+      - name: Добавить предмет «География»
+        run: |
+          cat parts/geo.gz.* | gunzip > /tmp/geo.js
+          python3 .github/scripts/add-geo.py /tmp/geo.js
       - name: Собрать vpr.html
         run: |
           if ls parts/vpr.gz.* >/dev/null 2>&1; then
