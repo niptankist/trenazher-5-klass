@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тренажёр для пятиклассника — математика, русский язык, родной русский язык, литература, биология, география, история, информатика и музыка, 5 класс</title>
-<meta name="description" content="Бесплатный тренажёр для учеников 5 класса: математика, русский язык, родной русский язык, литература, биология, география, история, информатика и музыка, 6 тем по каждому предмету, 8 задач в тренировке, подсказки правил при ошибке и звёзды за результат. Работает в браузере без интернета.">
+<title>Тренажёр для пятиклассника — математика, русский язык, родной русский язык, литература, биология, география, история, информатика, музыка и английский язык, 5 класс</title>
+<meta name="description" content="Бесплатный тренажёр для учеников 5 класса: математика, русский язык, родной русский язык, литература, биология, география, история, информатика, музыка и английский язык, 6 тем по каждому предмету, 8 задач в тренировке, подсказки правил при ошибке и звёзды за результат. Работает в браузере без интернета.">
 <style>
   :root{
     --board:#1f4d3e;--board-2:#173d31;--chalk:#f7f3e3;--paper:#fbf7ec;--card:#ffffff;
@@ -214,7 +214,7 @@
       <span class="brand-mark" aria-hidden="true">×÷</span>
       <span>
         <span class="brand-name">Тренажёр · 5 класс</span>
-        <span class="brand-sub">математика, русский, родной русский, литература, биология, география, история, информатика и музыка</span>
+        <span class="brand-sub">математика, русский, родной русский, литература, биология, география, история, информатика, музыка и английский язык</span>
       </span>
     </button>
     <div class="status-chips" aria-label="Твой прогресс и разделы">
@@ -231,11 +231,11 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="hero-badge">Математика, русский, родной русский, литература, биология, география, история, информатика и музыка · 5 класс</span>
+          <span class="hero-badge">Математика, русский, родной русский, литература, биология, география, история, информатика, музыка и английский язык · 5 класс</span>
           <h1 id="homeHeading" tabindex="-1">Тренажёр для <em>пятиклассника</em></h1>
           <p class="hero-lead">Выбери предмет и тему — и реши 8 задач. Ошибся — не страшно: тренажёр объяснит правило, даст вторую попытку и покажет, что повторить.</p>
           <div class="hero-facts">
-            <div><strong>9 предметов</strong><span>математика, русский, родной русский, литература, биология, география, история, информатика и музыка</span></div>
+            <div><strong>10 предметов</strong><span>математика, русский, родной русский, литература, биология, география, история, информатика, музыка и английский язык</span></div>
             <div><strong>8 задач</strong><span>в одной тренировке</span></div>
             <div><strong>Без таймера</strong><span>и без оценок</span></div>
           </div>
@@ -338,7 +338,7 @@
       <span class="brand-mark" aria-hidden="true">×÷</span>
       <span>
         <span class="brand-name">Тренажёр для пятиклассника</span>
-        <span class="brand-sub">математика, русский, родной русский, литература, биология, география, история, информатика и музыка</span>
+        <span class="brand-sub">математика, русский, родной русский, литература, биология, география, история, информатика, музыка и английский язык</span>
       </span>
     </div>
     <p>Работает без интернета. Прогресс сохраняется только в этом браузере, на этом устройстве.</p>
@@ -2786,6 +2786,193 @@ window.__MUS = {
 </script>
 
 <script>
+/* ENG-START */
+window.__ENG = {
+  build: function (h) {
+    var pick = h.pick, choiceTask = h.choiceTask;
+    function genFrom(bank) {
+      return function () {
+        var e = pick(bank);
+        return choiceTask(e[0], e[1], e[2], e[3], e[4]);
+      };
+    }
+
+    /* 1. Алфавит и правила чтения */
+    var E1A = [
+      ['Сколько букв в английском алфавите?', '26', ['25', '28', '30'], 'В английском алфавите 26 букв.', 'В английском алфавите 26 букв.'],
+      ['С какой буквы начинается английский алфавит?', 'A', ['B', 'Z', 'E'], 'Английский алфавит начинается с буквы A.', 'Первая буква — A.'],
+      ['Какой буквой заканчивается английский алфавит?', 'Z', ['A', 'Y', 'X'], 'Последняя буква английского алфавита — Z.', 'Последняя буква — Z.']
+    ];
+    var E1B = [
+      ['Какая из букв — гласная?', 'E', ['B', 'K', 'T'], 'Гласные буквы английского алфавита: A, E, I, O, U (и иногда Y).', 'E — гласная буква.'],
+      ['Какой звук даёт буква B в слове book?', '[b]', ['[p]', '[d]', '[k]'], 'Буква B в английском читается как звук [b].', 'B читается как [b].'],
+      ['Как читается буква C в слове cat?', '[k]', ['[s]', '[t]', '[b]'], 'Перед a, o, u буква C читается как [k].', 'В слове cat буква C читается [k].']
+    ];
+    var E1C = [
+      ['Как читается буква A в слове name?', '[eɪ] (эй)', ['[æ] (э)', '[ɒ] (о)', '[i:] (и)'], 'В открытом слоге буква A читается как [eɪ]: name, plate.', 'A в открытом слоге — [eɪ].'],
+      ['Как читается буква A в слове cat?', '[æ] (э)', ['[eɪ] (эй)', '[ɔ:] (о)', '[aɪ] (ай)'], 'В закрытом слоге буква A читается как [æ]: cat, map.', 'A в закрытом слоге — [æ].'],
+      ['Как читается буква O в слове nose?', '[əʊ] (оу)', ['[ɒ] (о)', '[u:] (у)', '[aɪ] (ай)'], 'В открытом слоге буква O читается как [əʊ]: nose, rose.', 'O в открытом слоге — [əʊ].']
+    ];
+    var E1D = [
+      ['Как читается буквосочетание sh в слове she?', '[ʃ] (ш)', ['[s] (с)', '[tʃ] (ч)', '[k] (к)'], 'Буквы sh вместе читаются как [ʃ]: she, fish.', 'sh читается как [ʃ].'],
+      ['Как читается буквосочетание th в слове this?', '[ð] (звонкое «з»)', ['[t] (т)', '[s] (с)', '[k] (к)'], 'Буквосочетание th в слове this даёт звонкий звук [ð].', 'th в this — звонкий [ð].'],
+      ['Как читается буквосочетание ck в слове clock?', '[k] (к)', ['[s] (с)', '[tʃ] (ч)', '[ʃ] (ш)'], 'Буквы ck вместе читаются как один звук [k].', 'ck читается как [k].']
+    ];
+    var E1E = [
+      ['Как читается буква U в слове pupil?', '[ju:] (ю)', ['[ʌ] (а)', '[u:] (у)', '[aɪ] (ай)'], 'В открытом слоге U читается как [ju:]: pupil, music.', 'U в открытом слоге — [ju:].'],
+      ['Как читается буква E в слове pen?', '[e] (э)', ['[i:] (и)', '[eɪ] (эй)', '[æ] (э)'], 'В закрытом слоге буква E читается как [e]: pen, ten.', 'E в закрытом слоге — [e].'],
+      ['С какой буквы всегда пишутся имена людей и названия городов?', 'с заглавной', ['со строчной', 'с цифры', 'с дефиса'], 'Имена, фамилии и названия городов пишутся с заглавной буквы.', 'Имена пишутся с заглавной буквы.']
+    ];
+
+    /* 2. Знакомство и о себе */
+    var E2A = [
+      ['Как сказать по-английски «Привет!»?', 'Hello!', ['Goodbye!', 'Thank you!', 'Sorry!'], 'Hello! — «Привет!» или «Здравствуйте!».', 'Hello! — приветствие.'],
+      ['Как спросить «Как тебя зовут?» по-английски?', 'What is your name?', ['How old are you?', 'Where are you from?', 'How are you?'], 'What is your name? — «Как тебя зовут?».', 'What is your name? — вопрос об имени.'],
+      ['Как ответить «Меня зовут Аня»?', 'My name is Ann.', ['I am ten.', 'I am from Russia.', 'I am fine.'], 'My name is … — «Меня зовут …».', 'My name is Ann. — меня зовут Аня.']
+    ];
+    var E2B = [
+      ['Как спросить «Сколько тебе лет?» по-английски?', 'How old are you?', ['What is your name?', 'How are you?', 'Where are you from?'], 'How old are you? — «Сколько тебе лет?».', 'How old are you? — вопрос о возрасте.'],
+      ['Как ответить «Мне десять лет»?', 'I am ten.', ['I am ten years.', 'I have ten.', 'I ten.'], 'О возрасте говорят: I am ten (years old).', 'I am ten. — мне десять лет.'],
+      ['Как ответить на «How are you?»?', 'I am fine, thank you.', ['My name is Tom.', 'I am from London.', 'I am ten.'], 'How are you? — «Как дела?», отвечают I am fine, thank you.', 'How are you? — вопрос о самочувствии.']
+    ];
+    var E2C = [
+      ['Как спросить «Откуда ты?» по-английски?', 'Where are you from?', ['What is your name?', 'How old are you?', 'How are you?'], 'Where are you from? — «Откуда ты?».', 'Where are you from? — вопрос о стране.'],
+      ['Как ответить «Я из России»?', 'I am from Russia.', ['I am in Russia.', 'I am Russia.', 'I from Russia.'], 'I am from Russia. — «Я из России».', 'I am from … — я из … .'],
+      ['Как по-английски «Я живу в Москве»?', 'I live in Moscow.', ['I am live Moscow.', 'I lives in Moscow.', 'I living Moscow.'], 'I live in Moscow. — «Я живу в Москве»; после live добавляют in.', 'I live in Moscow. — я живу в Москве.']
+    ];
+    var E2D = [
+      ['Как переводится местоимение I?', 'я', ['ты', 'он', 'она'], 'I — «я», всегда пишется с заглавной буквы.', 'I — я.'],
+      ['Какое местоимение переводится как «они»?', 'they', ['we', 'you', 'he'], 'They — «они».', 'They — они.'],
+      ['Каким местоимением заменяют слово my sister?', 'she', ['he', 'it', 'they'], 'She — «она», о девочке или женщине.', 'My sister — she.']
+    ];
+    var E2E = [
+      ['Как сказать «Спасибо» по-английски?', 'Thank you!', ['Sorry!', 'Hello!', 'Goodbye!'], 'Thank you! — «Спасибо!».', 'Thank you! — спасибо.'],
+      ['Как по-английски «Пожалуйста»?', 'Please', ['Sorry', 'Thanks', 'Hello'], 'Please — «пожалуйста» при просьбе.', 'Please — пожалуйста.'],
+      ['Как попрощаться по-английски?', 'Goodbye!', ['Hello!', 'Hi!', 'Good morning!'], 'Goodbye! — «До свидания!».', 'Goodbye! — до свидания.']
+    ];
+
+    /* 3. Числительные и время */
+    var E3A = [
+      ['Как по-английски «три»?', 'three', ['two', 'four', 'five'], 'Three — «три».', 'Three — три.'],
+      ['Как по-английски «семь»?', 'seven', ['six', 'eight', 'nine'], 'Seven — «семь».', 'Seven — семь.'],
+      ['Как по-английски «десять»?', 'ten', ['nine', 'eleven', 'twelve'], 'Ten — «десять».', 'Ten — десять.']
+    ];
+    var E3B = [
+      ['Как по-английски «двенадцать»?', 'twelve', ['twenty', 'two', 'ten'], 'Twelve — «двенадцать».', 'Twelve — двенадцать.'],
+      ['Как по-английски «пятнадцать»?', 'fifteen', ['fiveteen', 'five', 'fifty'], 'Fifteen — «пятнадцать» (пишется не fiveteen).', 'Fifteen — пятнадцать.'],
+      ['Как по-английски «двадцать»?', 'twenty', ['twelve', 'two', 'ten'], 'Twenty — «двадцать».', 'Twenty — двадцать.']
+    ];
+    var E3C = [
+      ['Как по-английски «тридцать»?', 'thirty', ['thirteen', 'three', 'forty'], 'Thirty — «тридцать».', 'Thirty — тридцать.'],
+      ['Как по-английски «сорок»?', 'forty', ['fourty', 'fourteen', 'four'], 'Forty — «сорок» (без буквы u).', 'Forty — сорок.'],
+      ['Как по-английски «сто»?', 'a hundred', ['ten', 'thousand', 'ten hundred'], 'A hundred (one hundred) — «сто».', 'A hundred — сто.']
+    ];
+    var E3D = [
+      ['Как по-английски «первый»?', 'first', ['one', 'second', 'third'], 'First — «первый».', 'First — первый.'],
+      ['Как по-английски «второй»?', 'second', ['two', 'first', 'third'], 'Second — «второй».', 'Second — второй.'],
+      ['Как по-английски «третий»?', 'third', ['three', 'threeth', 'fourth'], 'Third — «третий».', 'Third — третий.']
+    ];
+    var E3E = [
+      ['Как спросить по-английски «Который час?»', 'What time is it?', ['How old are you?', 'What is your name?', 'Where are you from?'], 'What time is it? — «Который час?».', 'What time is it? — вопрос о времени.'],
+      ['Как сказать по-английски «Сейчас три часа»?', 'It is three o’clock.', ['It three o’clock.', 'They are three.', 'Is three o’clock.'], 'It is three o’clock. — «Сейчас три часа».', 'It is … o’clock. — «Сейчас … часов».'],
+      ['Как сказать «Сейчас половина пятого» по-английски?', 'It is half past four.', ['It is four half.', 'It is half four.', 'It is four past half.'], 'Half past four — «половина пятого» (четыре тридцать).', 'Half past four — половина пятого.']
+    ];
+
+    /* 4. Моя семья и друзья */
+    var E4A = [
+      ['Как по-английски «мама»?', 'mother', ['father', 'sister', 'brother'], 'Mother — «мама, мать».', 'Mother — мама.'],
+      ['Как по-английски «брат»?', 'brother', ['sister', 'father', 'uncle'], 'Brother — «брат».', 'Brother — брат.'],
+      ['Как по-английски «бабушка»?', 'grandmother', ['grandfather', 'mother', 'aunt'], 'Grandmother — «бабушка».', 'Grandmother — бабушка.']
+    ];
+    var E4B = [
+      ['Кто такой uncle?', 'дядя', ['тётя', 'дедушка', 'брат'], 'Uncle — «дядя».', 'Uncle — дядя.'],
+      ['Как по-английски «тётя»?', 'aunt', ['uncle', 'sister', 'cousin'], 'Aunt — «тётя».', 'Aunt — тётя.'],
+      ['Кто такой cousin?', 'двоюродный брат или сестра', ['папа', 'дедушка', 'друг'], 'Cousin — «двоюродный брат или двоюродная сестра».', 'Cousin — кузен или кузина.']
+    ];
+    var E4C = [
+      ['Как сказать по-английски «У меня есть сестра»?', 'I have got a sister.', ['I has got a sister.', 'I have a sister got.', 'I got have a sister.'], 'I have got … — «У меня есть …».', 'I have got a sister. — у меня есть сестра.'],
+      ['Как сказать «У него есть собака»?', 'He has got a dog.', ['He have got a dog.', 'He has a dog got.', 'Him has got a dog.'], 'He/She has got … — «У него/неё есть …».', 'He has got a dog. — у него есть собака.'],
+      ['Выберите правильный вопрос «У тебя есть кошка?»', 'Have you got a cat?', ['Are you got a cat?', 'Do you got a cat?', 'Has you got a cat?'], 'Have you got …? — «У тебя есть …?».', 'Have you got a cat? — у тебя есть кошка?']
+    ];
+    var E4D = [
+      ['Как по-английски «весёлый»?', 'funny', ['sad', 'tall', 'kind'], 'Funny — «смешной, весёлый».', 'Funny — весёлый.'],
+      ['Как по-английски «добрый»?', 'kind', ['angry', 'happy', 'short'], 'Kind — «добрый».', 'Kind — добрый.'],
+      ['Как по-английски «высокий»?', 'tall', ['short', 'small', 'long'], 'Tall — «высокий».', 'Tall — высокий.']
+    ];
+    var E4E = [
+      ['Как сказать «Мой друг добрый и смешной»?', 'My friend is kind and funny.', ['My friend are kind and funny.', 'My friend kind and funny.', 'My friend be kind and funny.'], 'My friend is … — «Мой друг …».', 'My friend is kind and funny.'],
+      ['Как по-английски «лучший друг»?', 'best friend', ['good friend', 'big friend', 'old friend'], 'Best friend — «лучший друг».', 'Best friend — лучший друг.'],
+      ['Как сказать «Ему одиннадцать лет»?', 'He is eleven.', ['He has eleven.', 'He eleven is.', 'He are eleven.'], 'He is eleven. — «Ему одиннадцать лет».', 'He is eleven — ему одиннадцать.']
+    ];
+
+    /* 5. Школа и день недели */
+    var E5A = [
+      ['Как по-английски «математика»?', 'Maths', ['Music', 'English', 'Art'], 'Maths (Mathematics) — «математика».', 'Maths — математика.'],
+      ['Как по-английски «английский язык»?', 'English', ['Russian', 'French', 'History'], 'English — «английский язык».', 'English — английский.'],
+      ['Как по-английски «рисование»?', 'Art', ['Music', 'Maths', 'Physical Education'], 'Art — «изобразительное искусство».', 'Art — рисование.']
+    ];
+    var E5B = [
+      ['Как по-английски «ручка»?', 'pen', ['pencil', 'book', 'ruler'], 'Pen — «ручка».', 'Pen — ручка.'],
+      ['Как по-английски «тетрадь»?', 'notebook', ['book', 'pencil case', 'ruler'], 'Notebook — «тетрадь».', 'Notebook — тетрадь.'],
+      ['Как по-английски «пенал»?', 'pencil case', ['notebook', 'schoolbag', 'ruler'], 'Pencil case — «пенал».', 'Pencil case — пенал.']
+    ];
+    var E5C = [
+      ['Какой день недели по-английски Monday?', 'понедельник', ['вторник', 'среда', 'воскресенье'], 'Monday — «понедельник».', 'Monday — понедельник.'],
+      ['Как по-английски «пятница»?', 'Friday', ['Thursday', 'Tuesday', 'Sunday'], 'Friday — «пятница».', 'Friday — пятница.'],
+      ['Как по-английски «воскресенье»?', 'Sunday', ['Monday', 'Saturday', 'Wednesday'], 'Sunday — «воскресенье».', 'Sunday — воскресенье.']
+    ];
+    var E5D = [
+      ['Как спросить «Какой у тебя любимый предмет?»', 'What is your favourite subject?', ['What is your name?', 'How old are you?', 'Where is the school?'], 'What is your favourite subject? — «Какой твой любимый предмет?».', 'Favourite subject — любимый предмет.'],
+      ['Как сказать «Мой любимый предмет — английский»?', 'My favourite subject is English.', ['My favourite subject are English.', 'My favourite subject English.', 'Me favourite subject is English.'], 'My favourite subject is … — «Мой любимый предмет — …».', 'My favourite subject is English.'],
+      ['Как по-английски «классная комната»?', 'classroom', ['school', 'lesson', 'teacher'], 'Classroom — «классная комната, класс».', 'Classroom — класс.']
+    ];
+    var E5E = [
+      ['Что означает слово lesson по-русски?', 'урок', ['перемена', 'школа', 'класс'], 'Lesson — «урок».', 'Lesson — урок.'],
+      ['Как по-английски «учитель»?', 'teacher', ['pupil', 'student', 'doctor'], 'Teacher — «учитель».', 'Teacher — учитель.'],
+      ['Как по-английски «ученик»?', 'pupil', ['teacher', 'school', 'lesson'], 'Pupil — «ученик».', 'Pupil — ученик.']
+    ];
+
+    /* 6. Грамматика: to be, Present Simple, предлоги */
+    var E6A = [
+      ['Выберите правильную форму: I … a pupil.', 'am', ['is', 'are', 'be'], 'С местоимением I глагол to be — am.', 'I am a pupil.'],
+      ['Выберите правильную форму: She … my sister.', 'is', ['am', 'are', 'be'], 'С he, she, it глагол to be — is.', 'She is my sister.'],
+      ['Выберите правильную форму: They … my friends.', 'are', ['am', 'is', 'be'], 'С we, you, they глагол to be — are.', 'They are my friends.']
+    ];
+    var E6B = [
+      ['Какое предложение составлено правильно?', 'He likes apples.', ['He like apples.', 'He likes apple.', 'He is like apples.'], 'С he, she, it в Present Simple к глаголу добавляется -s: he likes.', 'He likes apples — он любит яблоки.'],
+      ['Как спросить «Ты любишь футбол?»', 'Do you like football?', ['You like football?', 'Are you like football?', 'Does you like football?'], 'Вопрос в Present Simple с do: Do you like …?', 'Do you like football?'],
+      ['Как сказать «Она не ходит в школу по субботам»?', 'She does not go to school on Saturdays.', ['She do not go to school on Saturdays.', 'She does not goes to school on Saturdays.', 'She not go to school on Saturdays.'], 'Отрицание в Present Simple: does not + начальная форма глагола.', 'She does not go to school on Saturdays.']
+    ];
+    var E6C = [
+      ['Выберите правильный предлог: The book is … the table. (книга на столе)', 'on', ['in', 'under', 'at'], 'On — «на» (на поверхности).', 'The book is on the table.'],
+      ['Выберите правильный предлог: The cat is … the box. (кошка в коробке)', 'in', ['on', 'under', 'at'], 'In — «в» (внутри).', 'The cat is in the box.'],
+      ['Выберите правильный предлог: The dog is … the chair. (собака под стулом)', 'under', ['on', 'in', 'at'], 'Under — «под».', 'The dog is under the chair.']
+    ];
+    var E6D = [
+      ['Выберите правильный вариант: … a cat in the room.', 'There is', ['There are', 'There am', 'It are'], 'There is … — «Есть, находится …» (с одним предметом).', 'There is a cat in the room.'],
+      ['Выберите правильный вариант: … two books on the desk.', 'There are', ['There is', 'There am', 'There be'], 'There are … — с несколькими предметами.', 'There are two books on the desk.'],
+      ['Как спросить «В комнате есть стол?»', 'Is there a table in the room?', ['Are there a table in the room?', 'There is a table in the room?', 'Does there a table in the room?'], 'Вопрос с there is: Is there …?', 'Is there a table in the room?']
+    ];
+    var E6E = [
+      ['Выберите правильный вариант: I … swim very well.', 'can', ['can to', 'cans', 'to can'], 'Can — «уметь», после него глагол без to: I can swim.', 'I can swim very well.'],
+      ['Как сказать «Я умею хорошо петь»?', 'I can sing well.', ['I can to sing well.', 'I cans sing well.', 'I can sings well.'], 'После can глагол употребляется без частицы to и без окончаний.', 'I can sing well.'],
+      ['Выберите правильное множественное число слова box.', 'boxes', ['boxs', 'boxies', 'box'], 'Если слово оканчивается на -x, -s, -sh, -ch, добавляют -es: box — boxes.', 'Box — boxes.']
+    ];
+
+    return [
+      { id: 'eng-alphabet', title: 'Алфавит и правила чтения', desc: 'Буквы, звуки и основные правила чтения', icon: 'азбука', generators: [genFrom(E1A), genFrom(E1B), genFrom(E1C), genFrom(E1D), genFrom(E1E)] },
+      { id: 'eng-intro', title: 'Знакомство и о себе', desc: 'Приветствия, имя, возраст, страна и личные местоимения', icon: 'знак.', generators: [genFrom(E2A), genFrom(E2B), genFrom(E2C), genFrom(E2D), genFrom(E2E)] },
+      { id: 'eng-numbers', title: 'Числительные и время', desc: 'Числа от 1 до 100, порядковые числительные и время', icon: 'числа', generators: [genFrom(E3A), genFrom(E3B), genFrom(E3C), genFrom(E3D), genFrom(E3E)] },
+      { id: 'eng-family', title: 'Моя семья и друзья', desc: 'Члены семьи, have got и прилагательные', icon: 'семья', generators: [genFrom(E4A), genFrom(E4B), genFrom(E4C), genFrom(E4D), genFrom(E4E)] },
+      { id: 'eng-school', title: 'Школа и день недели', desc: 'Школьные предметы, принадлежности и дни недели', icon: 'школа', generators: [genFrom(E5A), genFrom(E5B), genFrom(E5C), genFrom(E5D), genFrom(E5E)] },
+      { id: 'eng-grammar', title: 'Грамматика: to be и Present Simple', desc: 'Глагол to be, Present Simple, предлоги места и can', icon: 'грам.', generators: [genFrom(E6A), genFrom(E6B), genFrom(E6C), genFrom(E6D), genFrom(E6E)] }
+    ];
+  }
+};
+/* ENG-END */
+</script>
+
+<script>
 (function () {
   'use strict';
 /* LOGIC-START — здесь только вычисления и генераторы заданий, без DOM */
@@ -3132,6 +3319,12 @@ window.__MUS = {
       MUS_TOPICS = window.__MUS.build({ ri: ri, pick: pick, shuffle: shuffle, choiceTask: choiceTask });
     }
   } catch (e) { MUS_TOPICS = []; }
+  var ENG_TOPICS = [];
+  try {
+    if (typeof window !== 'undefined' && window.__ENG && typeof window.__ENG.build === 'function') {
+      ENG_TOPICS = window.__ENG.build({ ri: ri, pick: pick, shuffle: shuffle, choiceTask: choiceTask });
+    }
+  } catch (e) { ENG_TOPICS = []; }
   var SUBJECTS = [
     { id: 'math', title: 'Математика', topics: TOPICS },
     { id: 'rus', title: 'Русский язык', topics: RUS_TOPICS },
@@ -3141,7 +3334,8 @@ window.__MUS = {
     { id: 'geo', title: 'География', topics: GEO_TOPICS },
     { id: 'hist', title: 'История', topics: HIST_TOPICS },
     { id: 'inf', title: 'Информатика', topics: INF_TOPICS },
-    { id: 'mus', title: 'Музыка', topics: MUS_TOPICS }
+    { id: 'mus', title: 'Музыка', topics: MUS_TOPICS },
+    { id: 'eng', title: 'Английский язык', topics: ENG_TOPICS }
   ];
   /* LOGIC-END */
 /* ---------- Инициализация случайности (можно зафиксировать через ?seed=42) ---------- */
@@ -3173,7 +3367,7 @@ window.__MUS = {
     if (!s.topics || typeof s.topics !== 'object') s.topics = {};
     if (!s.today || typeof s.today !== 'object') s.today = { date: '', solved: 0 };
     if (!s.streak || typeof s.streak !== 'object') s.streak = { last: '', days: 0 };
-    if (s.subject !== 'math' && s.subject !== 'rus' && s.subject !== 'rod' && s.subject !== 'lit' && s.subject !== 'bio' && s.subject !== 'geo' && s.subject !== 'hist' && s.subject !== 'inf' && s.subject !== 'mus') s.subject = 'math';
+    if (s.subject !== 'math' && s.subject !== 'rus' && s.subject !== 'rod' && s.subject !== 'lit' && s.subject !== 'bio' && s.subject !== 'geo' && s.subject !== 'hist' && s.subject !== 'inf' && s.subject !== 'mus' && s.subject !== 'eng') s.subject = 'math';
     if (s.subject === 'rus' && !RUS_TOPICS.length) s.subject = 'math';
     if (s.subject === 'rod' && !ROD_TOPICS.length) s.subject = 'math';
     if (s.subject === 'lit' && !LIT_TOPICS.length) s.subject = 'math';
@@ -3182,6 +3376,7 @@ window.__MUS = {
     if (s.subject === 'hist' && !HIST_TOPICS.length) s.subject = 'math';
     if (s.subject === 'inf' && !INF_TOPICS.length) s.subject = 'math';
     if (s.subject === 'mus' && !MUS_TOPICS.length) s.subject = 'math';
+    if (s.subject === 'eng' && !ENG_TOPICS.length) s.subject = 'math';
     memoryState = s;
     return s;
   }
