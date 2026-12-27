@@ -25,7 +25,7 @@
 
 1. Скачайте `index.html` и откройте двойным щелчком в браузере.
 2. Либо откройте сайт на GitHub Pages: <https://niptankist.github.io/trenazher-5-klass/> (Pages включён: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, папка `/ (root)`**).
-3. Отдельная страница с тренировочными заданиями в формате ВПР для 5 класса (математика, русский язык, литература): <https://niptankist.github.io/trenazher-5-klass/vpr.html> (файл `vpr.html`).
+3. Отдельная страница с тренировочными заданиями в формате ВПР для 5 класса (математика, русский язык, литература, история, английский язык): <https://niptankist.github.io/trenazher-5-klass/vpr.html> (файл `vpr.html`).
 
 ## Для разработчика
 
@@ -35,4 +35,4 @@
 - Воспроизводимая последовательность задач для отладки и автотестов: `index.html?seed=42`.
 - Ключ хранения прогресса: `trenazher5-state-v1`; кнопка «Сбросить прогресс» на главной очищает его в два нажатия.
 - Сборка сайта: содержимое `index.html` лежит в репозитории в виде gzip-потока, разрезанного на куски `parts/site.gz.*`, блок биологии — в виде частей `parts/bio.gz.*`, блок географии — в виде частей `parts/geo.gz.*`, блок истории — в виде частей `parts/hist.gz.*`, блок информатики — в виде частей `parts/inf.gz.*`, блок музыки — в виде частей `parts/mus.gz.*`, блок английского языка — в виде частей `parts/eng.gz.*`, а отдельная страница ВПР `vpr.html` — в виде частей `parts/vpr.gz.*`. Workflow `.github/workflows/build.yml` (сортировка `LC_ALL=C`) склеивает части, применяет скрипты `.github/scripts/add-vpr-link.py`, `.github/scripts/add-bio.py`, `.github/scripts/add-geo.py`, `.github/scripts/add-hist.py`, `.github/scripts/add-inf.py`, `.github/scripts/add-mus.py` и `.github/scripts/add-eng.py`, собирает `index.html`, `README.md` и `vpr.html` и коммитит результат. Черновые текстовые части `parts/part-*.html` от прежней сборки в текущей сборке не участвуют.
-- Страница ВПР: три предмета (математика, русский язык, литература), по 5 заданий в варианте, выбор ответа или краткий ответ, подсказки, разбор ошибок и лучший результат в `localStorage` (`trenazher5-vpr-v1`).
+- Страница ВПР: пять предметов (математика, русский язык, литература, история, английский язык), по 5 заданий в варианте, выбор ответа или краткий ответ, подсказки, разбор ошибок и лучший результат в `localStorage` (`trenazher5-vpr-v1`).
