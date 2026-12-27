@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Собрать index.html
-        run: cat parts/part-*.html > index.html
+        run: cat parts/site.gz.* | gunzip > index.html
       - name: Закоммитить index.html
         run: |
           git config user.name "github-actions[bot]"
