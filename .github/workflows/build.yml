@@ -10,6 +10,7 @@ on:
       - '.github/scripts/add-bio.py'
       - '.github/scripts/add-geo.py'
       - '.github/scripts/add-hist.py'
+      - '.github/scripts/add-inf.py'
   workflow_dispatch:
 
 permissions:
@@ -42,6 +43,10 @@ jobs:
         run: |
           cat parts/hist.gz.* | gunzip > /tmp/hist.js
           python3 .github/scripts/add-hist.py /tmp/hist.js
+      - name: Добавить предмет «Информатика»
+        run: |
+          cat parts/inf.gz.* | gunzip > /tmp/inf.js
+          python3 .github/scripts/add-inf.py /tmp/inf.js
       - name: Собрать README
         run: cat parts/readme.gz.* | gunzip > README.md
       - name: Собрать vpr.html
