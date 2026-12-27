@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВПР для 5 класса — тренировочные задания по математике, русскому языку и литературе</title>
+<meta name="description" content="Тренировочные варианты ВПР для 5 класса по математике, русскому языку и литературе: 5 заданий в варианте, подсказки, разбор ошибок и сохранение лучшего результата. Работает в браузере без интернета.">
+<style>
+  :root{
+    --board:#1f4d3e;--board-2:#173d31;--chalk:#f7f3e3;--paper:#fbf7ec;--card:#ffffff;
+    --ink:#1c2430;--muted:#5a6474;--sun:#f4c542;--sun-2:#e8b22b;--coral:#e0653f;--teal:#1f8a86;
+    --line:rgba(28,36,48,.14);--radius:18px;--shadow:0 18px 50px -24px rgba(23,61,49,.45);
+    --font-display:Georgia,'Times New Roman',serif;
+    --font-body:'Segoe UI',system-ui,-apple-system,'Trebuchet MS',sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);background-image:radial-gradient(rgba(31,77,62,.07) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;overflow-x:hidden}
+  img,svg{max-width:100%}
+  h1,h2,h3{font-family:var(--font-display);line-height:1.12;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  ::selection{background:var(--sun);color:var(--ink)}
+  :focus-visible{outline:3px solid #c98f0a;outline-offset:3px;border-radius:8px}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--sun);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s}
+  .skip:focus{top:12px}
+
+  /* Верхняя панель */
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(251,247,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar-row{display:flex;align-items:center;gap:16px;padding:12px 24px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;text-decoration:none}
+  .brand-mark{width:44px;height:44px;flex:none;border-radius:12px;background:var(--board);color:var(--chalk);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:1.1rem;box-shadow:inset 0 0 0 2px rgba(247,243,227,.28),0 6px 14px -8px rgba(23,61,49,.7);transform:rotate(-3deg)}
+  .brand-name{display:block;font-weight:800;font-size:1rem;line-height:1.2}
+  .brand-sub{display:block;font-size:.78rem;color:var(--muted);line-height:1.2}
+  .top-nav{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+  .nav-link{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;font-size:.9rem;font-weight:700;text-decoration:none;color:var(--board);border:1px solid rgba(31,77,62,.28);background:#fff;min-height:40px}
+  .nav-link:hover{background:#f1ede0}
+  .nav-link.is-current{background:var(--board);color:var(--chalk);border-color:var(--board)}
+
+  /* Кнопки */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-family:var(--font-body);font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease,border-color .15s ease;min-height:48px}
+  .btn-sun{background:var(--sun);color:#23200c;box-shadow:0 5px 0 var(--sun-2)}
+  .btn-sun:hover{transform:translateY(-1px);box-shadow:0 6px 0 var(--sun-2)}
+  .btn-sun:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sun-2)}
+  .btn-dark{background:var(--board);color:var(--chalk);box-shadow:0 5px 0 var(--board-2)}
+  .btn-dark:hover{transform:translateY(-1px);box-shadow:0 6px 0 var(--board-2)}
+  .btn-dark:active{transform:translateY(3px);box-shadow:0 2px 0 var(--board-2)}
+  .btn-outline{background:#fff;color:var(--ink);border-color:rgba(28,36,48,.25)}
+  .btn-outline:hover{border-color:var(--board);background:#f4f1e6}
+  .btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+  .btn-link{border:0;background:none;padding:8px 4px;font:inherit;font-size:.9rem;font-weight:600;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px}
+  .btn-link:hover{color:var(--coral)}
+  .btn-link.is-armed{color:#a23c1f}
+
+  /* Общие секции */
+  .section{padding:56px 0}
+  .section-head{max-width:700px;margin-bottom:28px}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:10px}
+  .section-head p{color:var(--muted);font-size:1.02rem}
+
+  /* Первый экран */
+  .hero{position:relative;overflow:hidden;color:var(--chalk);background:radial-gradient(900px 500px at 85% 10%,rgba(244,197,66,.14),transparent 60%),radial-gradient(700px 480px at 8% 92%,rgba(31,138,134,.32),transparent 65%),var(--board)}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(247,243,227,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(247,243,227,.045) 1px,transparent 1px);background-size:56px 56px}
+  .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center;padding:48px 24px 56px}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;letter-spacing:.02em;padding:6px 14px;border-radius:999px;margin-bottom:20px;background:rgba(244,197,66,.16);color:var(--sun);border:1px solid rgba(244,197,66,.45)}
+  .hero h1{font-size:clamp(2.05rem,4.6vw,3.3rem);margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:var(--sun);white-space:nowrap}
+  .hero-lead{color:rgba(247,243,227,.84);font-size:1.08rem;max-width:56ch;margin-bottom:26px}
+  .hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:600px}
+  .hero-facts div{padding-left:14px;border-left:2px solid rgba(244,197,66,.65)}
+  .hero-facts strong{display:block;font-family:var(--font-display);font-size:1.18rem;color:var(--chalk);line-height:1.2}
+  .hero-facts span{display:block;font-size:.85rem;color:rgba(247,243,227,.7);margin-top:3px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .hero-actions .btn-outline{background:rgba(255,255,255,.08);color:var(--chalk);border-color:rgba(247,243,227,.45)}
+  .hero-actions .btn-outline:hover{background:rgba(255,255,255,.16);border-color:var(--chalk)}
+  .hero-art{position:relative;min-height:330px;display:flex;align-items:center;justify-content:center}
+  .sheet{position:relative;width:min(320px,88%);background:#fffdf6;color:var(--ink);border-radius:8px;padding:26px 26px 22px;transform:rotate(-2.5deg);box-shadow:0 34px 60px -22px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.06)}
+  .sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:repeating-linear-gradient(180deg,var(--coral) 0 22px,transparent 22px 32px);border-radius:8px 0 0 8px;opacity:.55}
+  .sheet-tag{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:14px}
+  .sheet-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-family:var(--font-display);font-size:1.08rem}
+  .sheet-list li{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .sheet-list .ok{color:var(--teal);font-family:var(--font-body);font-weight:800;font-size:.82rem;white-space:nowrap}
+  .sheet-stars{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(28,36,48,.22);display:flex;align-items:center;justify-content:space-between;font-size:1.35rem;color:#d9a514;letter-spacing:3px}
+  .sheet-stars small{font-family:var(--font-body);font-size:.8rem;color:var(--muted);letter-spacing:0;font-weight:600}
+  .sticker{position:absolute;top:-14px;right:8px;background:var(--sun);color:#23200c;font-weight:800;font-size:.9rem;padding:7px 13px;border-radius:4px;transform:rotate(5deg);box-shadow:0 8px 16px -8px rgba(0,0,0,.45)}
+
+  /* Карточки предметов */
+  .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .topic-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 24px 22px;transition:transform .18s ease,box-shadow .18s ease}
+  .topic-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .topic-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .topic-icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:1.05rem;background:#eaf3ef;color:var(--board)}
+  .topic-card:nth-child(2) .topic-icon{background:#fdf1dc;color:#8a5a00}
+  .topic-card:nth-child(3) .topic-icon{background:#fdeae3;color:#a23c1f}
+  .topic-best{font-size:.8rem;font-weight:800;color:var(--muted);text-align:right;line-height:1.25}
+  .topic-best.has-best{color:var(--teal)}
+  .topic-card h3{font-size:1.24rem;margin-bottom:6px}
+  .topic-desc{color:var(--muted);font-size:.94rem;margin-bottom:14px}
+  .topic-meta{font-size:.84rem;color:var(--muted);margin-bottom:16px;margin-top:auto}
+  .home-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}
+  .best-summary{font-size:.95rem;color:var(--muted)}
+  .how{padding-top:8px}
+  .how h2{font-size:clamp(1.5rem,2.8vw,2rem);margin-bottom:22px}
+  .how-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .how-list li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .how-list strong{display:block;font-family:var(--font-display);font-size:1.1rem;margin-bottom:6px}
+  .how-list span{color:var(--muted);font-size:.92rem}
+
+  /* Тренировка */
+  .train-wrap{padding-top:28px;padding-bottom:64px;max-width:820px}
+  .train-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .btn-back{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:.9rem;font-weight:700;color:var(--board);cursor:pointer;min-height:44px}
+  .btn-back:hover{background:#f1ede0}
+  .train-info{display:flex;flex-direction:column;margin-left:auto;text-align:right;line-height:1.25}
+  .train-topic{font-weight:800;font-size:1rem}
+  .train-progress{font-size:.86rem;color:var(--muted);font-weight:600}
+  .repeat-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:#eaf3ef;color:var(--board);font-size:.8rem;font-weight:800}
+  .progress-bar{height:10px;border-radius:999px;background:#ece5d5;overflow:hidden;margin-bottom:22px}
+  .progress-bar span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--sun));transition:width .3s ease}
+  .task-card{background:var(--card);border-radius:22px;padding:32px 32px 28px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .task-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .skill-chip{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:#f1ede0;color:var(--board);font-size:.8rem;font-weight:800}
+  .task-num{font-size:.85rem;font-weight:700;color:var(--muted)}
+  .task-prompt{font-family:var(--font-display);font-size:clamp(1.22rem,2.3vw,1.5rem);line-height:1.4;margin-bottom:22px}
+  .task-prompt b{color:var(--board)}
+  .answer-input{width:100%;font:inherit;font-size:1.15rem;font-weight:700;color:var(--ink);background:#fbf8f0;border:2px solid rgba(28,36,48,.18);border-radius:14px;padding:12px 16px;min-height:54px}
+  .answer-input::placeholder{color:#9099a6;font-weight:500;font-size:.95rem}
+  .answer-input:focus{outline:none;border-color:var(--board);background:#fff;box-shadow:0 0 0 4px rgba(31,77,62,.12)}
+  .answer-input:disabled{background:#f1ede2;color:var(--ink);opacity:1}
+  .answer-hint{margin-top:10px;font-size:.87rem;color:var(--muted)}
+  .inline-error{margin-top:10px;font-size:.9rem;font-weight:700;color:#a23c1f}
+  .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#f6f1e4;border:2px solid rgba(28,36,48,.13);border-radius:14px;padding:13px 16px;font:inherit;font-size:1rem;line-height:1.35;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease;min-height:52px}
+  .option:hover:not(:disabled){border-color:var(--board);transform:translateY(-1px)}
+  .option:disabled{cursor:default}
+  .option .letter{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;background:#fff;border:2px solid rgba(28,36,48,.2);color:var(--ink)}
+  .option.is-selected{border-color:var(--board);background:#eaf3ef}
+  .option.is-correct{background:#e2f3ec;border-color:var(--teal)}
+  .option.is-correct .letter{background:var(--teal);border-color:var(--teal);color:#fff}
+  .option.is-wrong{background:#fde9e2;border-color:var(--coral)}
+  .option.is-wrong .letter{background:var(--coral);border-color:var(--coral);color:#fff}
+  .hint-row{margin-top:16px}
+  .hint-box{margin-top:8px;padding:13px 15px;border-radius:12px;background:#fdf6df;border-left:5px solid var(--sun-2);font-size:.95rem}
+  .feedback{margin-top:18px;padding:16px 18px;border-radius:14px;background:#f2f6f3;border-left:5px solid var(--teal);font-size:.97rem}
+  .feedback.bad{background:#fdf1ec;border-left-color:var(--coral)}
+  .feedback strong{display:block;font-size:1.04rem;margin-bottom:3px}
+  .feedback.bad strong{color:#a23c1f}
+  .feedback.good strong{color:#155e60}
+  .feedback .answer-line{display:block;margin:4px 0}
+  #taskActions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+  #taskActions .btn{min-width:150px}
+
+  /* Результат */
+  .result-wrap{padding-top:40px;padding-bottom:70px;max-width:780px}
+  .result-card{background:var(--card);border-radius:24px;padding:38px 36px 34px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .result-kicker{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .result-title{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:16px}
+  .result-score{font-family:var(--font-display);font-size:1.35rem;margin-bottom:10px}
+  .result-score strong{font-size:2.7rem;color:var(--board);line-height:1}
+  .result-stars{font-size:2.4rem;letter-spacing:6px;color:#d9d2c0;line-height:1.1;margin:8px 0 4px}
+  .result-stars .star--on{color:#e8a91a}
+  .result-stars-text{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+  .result-note{color:var(--ink);font-size:1.02rem;margin-bottom:24px;max-width:56ch}
+  .result-rules-title{font-size:1.25rem;margin-bottom:10px}
+  .result-rules{margin:0 0 26px;padding:0 0 0 22px;display:grid;gap:10px;color:#3a4454;font-size:.95rem;max-width:66ch}
+  .result-rules li{line-height:1.45}
+  .result-rules .rule-ok{color:#155e60}
+  .result-rules .rule-bad{color:#7c2f16}
+  .result-rules .rule-ok strong,.result-rules .rule-bad strong{color:inherit}
+  .result-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* Подвал */
+  .site-footer{background:var(--board-2);color:rgba(247,243,227,.78);padding:34px 0 30px;font-size:.88rem}
+  .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .footer-brand{display:flex;align-items:center;gap:12px;color:var(--chalk);text-decoration:none}
+  .footer-brand .brand-mark{transform:none;box-shadow:inset 0 0 0 2px rgba(247,243,227,.35)}
+  .footer-links{display:flex;gap:16px;flex-wrap:wrap}
+  .footer-links a{color:var(--chalk);text-decoration:underline}
+
+  /* Адаптив */
+  @media (max-width: 980px){
+    .hero-grid{grid-template-columns:1fr;padding:40px 24px 48px;gap:32px}
+    .hero-art{min-height:280px}
+  }
+  @media (max-width: 760px){
+    body{font-size:16px}
+    .topbar{position:static}
+    .topbar-row{padding:12px 20px}
+    .top-nav{margin-left:0;width:100%}
+    .wrap{padding:0 18px}
+    .hero-grid{padding:32px 18px 40px}
+    .hero-facts{grid-template-columns:1fr;gap:10px}
+    .options{grid-template-columns:1fr}
+    .task-card{padding:24px 20px 22px}
+    .result-card{padding:28px 22px 26px}
+    .result-actions .btn{flex:1 1 auto}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <a class="brand" href="index.html" aria-label="На главную страницу тренажёра">
+      <span class="brand-mark" aria-hidden="true">ВПР</span>
+      <span>
+        <span class="brand-name">Тренажёр для пятиклассника</span>
+        <span class="brand-sub">подготовка к ВПР · 5 класс</span>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="Разделы сайта">
+      <a class="nav-link" href="index.html">← Тренажёр</a>
+      <span class="nav-link is-current" aria-current="page">ВПР</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ГЛАВНАЯ СТРАНИЦА ВПР -->
+  <section id="viewHome">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-badge">ВПР · 5 класс · тренировка</span>
+          <h1>Задания по <em>ВПР</em> для 5 класса</h1>
+          <p class="hero-lead">Тренировочные варианты в формате Всероссийских проверочных работ по математике, русскому языку и литературе. Пять заданий в варианте, подсказки и разбор — без таймера и оценок.</p>
+          <div class="hero-facts">
+            <div><strong>3 предмета</strong><span>математика, русский, литература</span></div>
+            <div><strong>5 заданий</strong><span>в одном варианте</span></div>
+            <div><strong>новый набор</strong><span>при каждом запуске</span></div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-sun" href="#subjects">Выбрать предмет</a>
+            <a class="btn btn-outline" href="index.html">К основному тренажёру</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sheet">
+            <div class="sticker">ВПР · 5</div>
+            <div class="sheet-tag">Вариант тренировки</div>
+            <ul class="sheet-list">
+              <li>Математика <span class="ok">5 заданий</span></li>
+              <li>Русский язык <span class="ok">5 заданий</span></li>
+              <li>Литература <span class="ok">5 заданий</span></li>
+            </ul>
+            <div class="sheet-stars">★★★★★ <small>учимся без спешки</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap section" id="subjects">
+      <div class="section-head">
+        <h2>Выберите предмет</h2>
+        <p>Каждый запуск собирает новый вариант из пяти заданий. После проверки вы увидите правильный ответ и короткое объяснение.</p>
+      </div>
+      <div class="topics" id="subjectCards"></div>
+      <div class="home-foot">
+        <p class="best-summary" id="bestSummary">Лучшие результаты сохраняются в этом браузере.</p>
+        <button type="button" class="btn-link" id="resetVpr">Сбросить результаты</button>
+      </div>
+    </div>
+
+    <div class="wrap section how">
+      <h2>Как устроена тренировка</h2>
+      <ol class="how-list">
+        <li><strong>1. Выберите предмет</strong><span>Математика, русский язык или литература — пять заданий в формате ВПР.</span></li>
+        <li><strong>2. Решайте в своём темпе</strong><span>Времени не отмеряем. Можно открыть подсказку, а после ответа — прочитать разбор.</span></li>
+        <li><strong>3. Посмотрите результат</strong><span>Сколько заданий выполнено верно, какие темы стоит повторить, и лучший результат.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ЭКРАН ВАРИАНТА -->
+  <section id="viewTest" hidden>
+    <div class="wrap train-wrap">
+      <div class="train-head">
+        <button type="button" class="btn-back" id="btnBack">← К предметам</button>
+        <span class="repeat-badge" id="testModeBadge">ВПР · 5 класс</span>
+        <div class="train-info">
+          <span class="train-topic" id="testTopic">Предмет</span>
+          <span class="train-progress" id="testProgress">Задание 1 из 5</span>
+        </div>
+      </div>
+      <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+      <div class="task-card">
+        <div class="task-meta">
+          <span class="skill-chip" id="taskSkill">Тема</span>
+          <span class="task-num" id="taskNum">Задание 1</span>
+        </div>
+        <div class="task-prompt" id="taskPrompt"></div>
+        <div id="taskBody"></div>
+        <div class="hint-row">
+          <button type="button" class="btn-link" id="hintBtn" aria-expanded="false">Показать подсказку</button>
+          <div class="hint-box" id="hintBox" hidden></div>
+        </div>
+        <div class="inline-error" id="inlineError" hidden></div>
+        <div class="feedback" id="taskFeedback" hidden></div>
+        <div id="taskActions"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН РЕЗУЛЬТАТА -->
+  <section id="viewResult" hidden>
+    <div class="wrap result-wrap">
+      <div class="result-card">
+        <p class="result-kicker">Вариант ВПР · <span id="resultSubject">предмет</span></p>
+        <h2 class="result-title" id="resultTitle" tabindex="-1">Вариант пройден!</h2>
+        <p class="result-score"><strong id="resultScore">0 из 5</strong> заданий выполнено верно</p>
+        <div class="result-stars" id="resultStars" role="img" aria-label="Звёзд: 0 из 3"></div>
+        <p class="result-stars-text" id="resultStarsText"></p>
+        <p class="result-note" id="resultNote"></p>
+        <h3 class="result-rules-title">Разбор заданий</h3>
+        <ol class="result-rules" id="resultReview"></ol>
+        <div class="result-actions">
+          <button type="button" class="btn btn-sun" id="btnAgain">Ещё один вариант</button>
+          <button type="button" class="btn btn-outline" id="btnToHome">К предметам</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a class="footer-brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">ВПР</span>
+      <span>
+        <span class="brand-name">Тренажёр для пятиклассника</span>
+        <span class="brand-sub">математика, русский, родной русский и литература</span>
+      </span>
+    </a>
+    <div class="footer-links">
+      <a href="index.html">Основной тренажёр</a>
+      <a href="vpr.html">Задания ВПР</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================== ХРАНИЛИЩЕ ================== */
+  var STORE_KEY = 'trenazher5-vpr-v1';
+  var memoryStore = null;
+
+  function defaultStore() {
+    return { best: {}, totalRuns: 0 };
+  }
+
+  function readStore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (!parsed.best || typeof parsed.best !== 'object') parsed.best = {};
+          if (typeof parsed.totalRuns !== 'number') parsed.totalRuns = 0;
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    return memoryStore ? JSON.parse(JSON.stringify(memoryStore)) : defaultStore();
+  }
+
+  function writeStore(store) {
+    memoryStore = JSON.parse(JSON.stringify(store));
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  /* ================== ВСПОМОГАТЕЛЬНЫЕ ================== */
+  function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    var res = arr.slice();
+    for (var i = res.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = res[i]; res[i] = res[j]; res[j] = tmp;
+    }
+    return res;
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function normalize(str, numeric) {
+    var s = String(str == null ? '' : str).trim().toLowerCase();
+    s = s.replace(/\u00a0/g, ' ').replace(/ё/g, 'е');
+    if (numeric) {
+      s = s.replace(/\s+/g, '').replace(/,/g, '.');
+      return s;
+    }
+    s = s.replace(/[.,!?;:«»"'()]/g, '').replace(/\s+/g, ' ').trim();
+    return s;
+  }
+  function prepareTask(t) {
+    var copy = {};
+    for (var k in t) if (Object.prototype.hasOwnProperty.call(t, k)) copy[k] = t[k];
+    if (copy.kind === 'choice' || copy.correct !== undefined) {
+      copy.kind = 'choice';
+      var correctText = copy.correct;
+      copy.options = shuffle(copy.options);
+      copy.answer = copy.options.indexOf(correctText);
+      delete copy.correct;
+    } else {
+      copy.kind = 'input';
+      if (!copy.accept || !copy.accept.length) copy.accept = [copy.answer];
+    }
+    return copy;
+  }
+  function rawChoice(prompt, options, correct, hint, explain, skill) {
+    return { kind: 'choice', prompt: prompt, options: options, correct: correct, hint: hint, explain: explain, skill: skill };
+  }
+  function rawInput(prompt, answer, accept, hint, explain, skill, placeholder, numeric) {
+    return { kind: 'input', prompt: prompt, answer: answer, accept: accept && accept.length ? accept : [answer], hint: hint, explain: explain, skill: skill, placeholder: placeholder || 'Запишите ответ', numeric: !!numeric };
+  }
+
+  /* ================== МАТЕМАТИКА ================== */
+  function mOrder() {
+    var a = rnd(3, 12), b = rnd(4, 18), c = rnd(2, 8);
+    var d = rnd(2, Math.max(3, (a + b) * c - 2));
+    var sum = a + b, mul = sum * c, res = mul - d;
+    return rawInput(
+      'Вычислите значение выражения: <b>(' + a + ' + ' + b + ') · ' + c + ' − ' + d + '</b>',
+      String(res), [String(res)],
+      'Сначала выполните действие в скобках, затем умножение, потом вычитание.',
+      'В скобках: ' + a + ' + ' + b + ' = ' + sum + '. Умножаем: ' + sum + ' · ' + c + ' = ' + mul + '. Вычитаем: ' + mul + ' − ' + d + ' = ' + res + '.',
+      'Порядок действий', 'Например, 42', true
+    );
+  }
+
+  function mFractions() {
+    var d = pick([5, 7, 11, 13]);
+    var a = rnd(1, d - 2);
+    var b = rnd(1, d - a - 1);
+    var num = a + b;
+    var ans = num + '/' + d;
+    return rawInput(
+      'Вычислите: <b>' + a + '/' + d + ' + ' + b + '/' + d + '</b>. Запишите ответ в виде обыкновенной дроби.',
+      ans, [ans],
+      'При сложении дробей с одинаковыми знаменателями складывают числители, а знаменатель оставляют прежним.',
+      'Складываем числители: ' + a + ' + ' + b + ' = ' + num + '. Знаменатель остаётся ' + d + ', получаем ' + ans + '.',
+      'Обыкновенные дроби', 'Например, 3/5'
+    );
+  }
+
+  function mDecimal() {
+    var ac = rnd(11, 59), bc = rnd(11, 59), sum = ac + bc;
+    if (sum % 10 === 0) { bc += 1; sum += 1; }
+    var a = (ac / 10).toFixed(1).replace('.', ',');
+    var b = (bc / 10).toFixed(1).replace('.', ',');
+    var ans = (sum / 10).toFixed(1).replace('.', ',');
+    return rawInput(
+      'Вычислите: <b>' + a + ' + ' + b + '</b>',
+      ans, [ans, ans.replace(',', '.')],
+      'Сложите десятые с десятыми, единицы с единицами; запятая остаётся под запятой.',
+      a + ' + ' + b + ' = ' + ans + '.',
+      'Десятичные дроби', 'Например, 7,5', true
+    );
+  }
+
+  function mEquation() {
+    var type = pick(['add', 'sub', 'mul']);
+    if (type === 'add') {
+      var a = rnd(12, 80), x = rnd(5, 60), b = a + x;
+      return rawInput(
+        'Решите уравнение: <b>x + ' + a + ' = ' + b + '</b>',
+        String(x), [String(x)],
+        'Чтобы найти неизвестное слагаемое, из суммы вычтите известное слагаемое.',
+        'x = ' + b + ' − ' + a + ' = ' + x + '.',
+        'Уравнения', 'x = ...', true
+      );
+    }
+    if (type === 'sub') {
+      var a2 = rnd(50, 120), x2 = rnd(5, 40), b2 = a2 - x2;
+      return rawInput(
+        'Решите уравнение: <b>' + a2 + ' − x = ' + b2 + '</b>',
+        String(x2), [String(x2)],
+        'Чтобы найти вычитаемое, из уменьшаемого вычтите разность.',
+        'x = ' + a2 + ' − ' + b2 + ' = ' + x2 + '.',
+        'Уравнения', 'x = ...', true
+      );
+    }
+    var a3 = rnd(3, 12), x3 = rnd(3, 12), b3 = a3 * x3;
+    return rawInput(
+      'Решите уравнение: <b>' + a3 + ' · x = ' + b3 + '</b>',
+      String(x3), [String(x3)],
+      'Чтобы найти неизвестный множитель, произведение разделите на известный множитель.',
+      'x = ' + b3 + ' : ' + a3 + ' = ' + x3 + '.',
+      'Уравнения', 'x = ...', true
+    );
+  }
+
+  function mMotion() {
+    var v = rnd(5, 18), t = rnd(2, 6), s = v * t;
+    return rawInput(
+      'Автобус ехал со скоростью <b>' + v + ' км/ч</b> в течение <b>' + t + ' ч</b>. Сколько километров он проехал?',
+      String(s), [String(s)],
+      'Чтобы найти расстояние, нужно скорость умножить на время: S = v · t.',
+      'S = ' + v + ' · ' + t + ' = ' + s + ' км.',
+      'Текстовые задачи', 'Ответ в километрах', true
+    );
+  }
+
+  function mArea() {
+    var a = rnd(4, 15), b = rnd(3, 12);
+    if (pick(['area', 'perimeter']) === 'area') {
+      var s = a * b;
+      return rawInput(
+        'Найдите <b>площадь</b> прямоугольника со сторонами <b>' + a + ' см</b> и <b>' + b + ' см</b>.',
+        String(s), [String(s)],
+        'Площадь прямоугольника равна произведению его длины и ширины: S = a · b.',
+        'S = ' + a + ' · ' + b + ' = ' + s + ' см².',
+        'Геометрия', 'Ответ в см²', true
+      );
+    }
+    var p = 2 * (a + b);
+    return rawInput(
+      'Найдите <b>периметр</b> прямоугольника со сторонами <b>' + a + ' см</b> и <b>' + b + ' см</b>.',
+      String(p), [String(p)],
+      'Периметр прямоугольника равен сумме длин всех его сторон: P = 2 · (a + b).',
+      'P = 2 · (' + a + ' + ' + b + ') = 2 · ' + (a + b) + ' = ' + p + ' см.',
+      'Геометрия', 'Ответ в сантиметрах', true
+    );
+  }
+
+  function mPercent() {
+    var total = pick([100, 200, 300, 400, 500, 800]);
+    var pct = pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 75]);
+    var value = total * pct / 100;
+    return rawInput(
+      'В книге <b>' + total + ' страниц</b>. Ученик прочитал <b>' + pct + '%</b> книги. Сколько страниц он прочитал?',
+      String(value), [String(value)],
+      '1% — это сотая часть числа. Сначала найдите 1%, затем умножьте на число процентов.',
+      total + ' : 100 = ' + (total / 100) + ' (стр.) — это 1%. Умножаем на ' + pct + ': ' + (total / 100) + ' · ' + pct + ' = ' + value + ' стр.',
+      'Проценты', 'Ответ в страницах', true
+    );
+  }
+
+  function mHours() {
+    var b = pick([2, 3, 4, 5, 6, 10, 12, 15, 20, 30]);
+    var a = rnd(1, b - 1);
+    var res = 60 * a / b;
+    return rawInput(
+      'Сколько минут составляют <b>' + a + '/' + b + ' часа</b>?',
+      String(res), [String(res)],
+      '1 час = 60 минут. Разделите 60 минут на знаменатель и умножьте на числитель.',
+      '60 : ' + b + ' = ' + (60 / b) + ' мин — это 1/' + b + ' часа. Умножаем на ' + a + ': ' + (60 / b) + ' · ' + a + ' = ' + res + ' мин.',
+      'Дроби и время', 'Ответ в минутах', true
+    );
+  }
+
+  function mCompare() {
+    var pairs = [
+      ['3/5', '0,6', '=', '3/5 = 0,6, так как 3 : 5 = 0,6.'],
+      ['3/5', '0,7', '<', '3/5 = 0,6, а 0,6 < 0,7.'],
+      ['1/2', '0,45', '>', '1/2 = 0,5, а 0,5 > 0,45.'],
+      ['4/5', '0,78', '>', '4/5 = 0,8, а 0,8 > 0,78.'],
+      ['2/5', '0,45', '<', '2/5 = 0,4, а 0,4 < 0,45.'],
+      ['3/4', '0,7', '>', '3/4 = 0,75, а 0,75 > 0,7.'],
+      ['0,6', '2/3', '<', '2/3 ≈ 0,67, а 0,6 < 0,67.']
+    ];
+    var p = pick(pairs), left = p[0], right = p[1], sign = p[2], expl = p[3];
+    var opts = [
+      left + ' < ' + right,
+      left + ' > ' + right,
+      left + ' = ' + right,
+      'Сравнить нельзя'
+    ];
+    var correct = left + ' ' + sign + ' ' + right;
+    return rawChoice(
+      'Сравните числа <b>' + left + '</b> и <b>' + right + '</b>. Выберите верное утверждение.',
+      opts, correct,
+      'Удобно перевести обыкновенную дробь в десятичную: разделите числитель на знаменатель.',
+      expl,
+      'Сравнение дробей'
+    );
+  }
+
+  function mShopping() {
+    var apple = pick([60, 70, 80, 90]);
+    var pear = pick([100, 110, 120, 130]);
+    var qa = rnd(2, 4), qp = rnd(1, 3);
+    var cost = apple * qa + pear * qp;
+    var budget = pick([500, 600, 700, 800, 1000]);
+    if (budget <= cost) budget = Math.ceil((cost + 50) / 100) * 100;
+    var change = budget - cost;
+    return rawInput(
+      'В магазине 1 кг яблок стоит <b>' + apple + ' ₽</b>, а 1 кг груш — <b>' + pear + ' ₽</b>. Мама купила <b>' + qa + ' кг яблок</b> и <b>' + qp + ' кг груш</b>. Сколько рублей сдачи она получила с <b>' + budget + ' ₽</b>?',
+      String(change), [String(change)],
+      'Сначала найдите стоимость всей покупки, а затем вычтите её из суммы, которую дали в кассу.',
+      'Яблоки: ' + apple + ' · ' + qa + ' = ' + (apple * qa) + ' ₽. Груши: ' + pear + ' · ' + qp + ' = ' + (pear * qp) + ' ₽. Вся покупка: ' + (apple * qa) + ' + ' + (pear * qp) + ' = ' + cost + ' ₽. Сдача: ' + budget + ' − ' + cost + ' = ' + change + ' ₽.',
+      'Задачи на покупки', 'Ответ в рублях', true
+    );
+  }
+
+  var MATH_GENERATORS = [mOrder, mFractions, mDecimal, mEquation, mMotion, mArea, mPercent, mHours, mCompare, mShopping];
+
+  function buildMathTasks() {
+    var gens = shuffle(MATH_GENERATORS).slice(0, 5);
+    return gens.map(function (g) { return prepareTask(g()); });
+  }
+
+  /* ================== РУССКИЙ ЯЗЫК ================== */
+  var RUS_BANK = [
+    {
+      skill: 'Ударение',
+      prompt: 'В каком слове ударение падает на второй слог?',
+      options: ['звонит', 'торты', 'банты', 'шарфы'], correct: 'звонит',
+      hint: 'Произнесите каждое слово вслух и посчитайте слоги.',
+      explain: 'ЗвонИт — ударение на втором слоге. В словах тОрты, бАнты, шАрфы ударение падает на первый слог.'
+    },
+    {
+      skill: 'Орфография: корни',
+      prompt: 'В каком слове на месте пропуска пишется буква <b>А</b>?',
+      options: ['предл..гать', 'сл..жение', 'пол..жить', 'предл..жение'], correct: 'предл..гать',
+      hint: 'Вспомните чередование корней -лаг- и -лож-.',
+      explain: 'В корне -лаг-/-лож- перед буквой Г пишется А: предлагать. В остальных словах пишется О: сложение, положить, предложение.'
+    },
+    {
+      skill: 'Орфография: -тся/-ться',
+      prompt: 'В каком слове на месте пропуска пишется <b>-тся</b> (без мягкого знака)?',
+      options: ['он учит?ся', 'надо учит?ся', 'будет учит?ся', 'нельзя учит?ся'], correct: 'он учит?ся',
+      hint: 'Задайте вопрос к глаголу: что делает? что делать?',
+      explain: 'Он учится — вопрос «что делает?» (в вопросе нет Ь), поэтому пишется -тся. В остальных сочетаниях вопрос «что делать?» — пишется -ться.'
+    },
+    {
+      skill: 'Чередование гласных',
+      prompt: 'В каком слове на месте пропуска пишется буква <b>Е</b>?',
+      options: ['зам..реть', 'соб..рать', 'зап..рать', 'выт..рать'], correct: 'зам..реть',
+      hint: 'Проверьте, есть ли после корня суффикс -а-.',
+      explain: 'Замереть: в корне -мер-/-мир- пишется Е, если нет суффикса -а-. В словах собирать, запирать, вытирать есть суффикс -а-, поэтому пишется И.'
+    },
+    {
+      skill: 'Состав слова',
+      prompt: 'В каком слове есть приставка?',
+      options: ['подберёзовик', 'берёза', 'берёзка', 'березняк'], correct: 'подберёзовик',
+      hint: 'Выделите корень и посмотрите, есть ли часть перед ним.',
+      explain: 'Подберёзовик: корень -берёз-, приставка под-. В остальных словах приставки нет.'
+    },
+    {
+      skill: 'Синтаксис',
+      prompt: 'В каком предложении грамматическая основа выделена верно?',
+      options: ['Утром выпал первый снег. — выпал снег', 'Утром выпал первый снег. — утром выпал', 'Утром выпал первый снег. — первый снег', 'Утром выпал первый снег. — выпал первый'], correct: 'Утром выпал первый снег. — выпал снег',
+      hint: 'Подлежащее отвечает на вопрос «что?», сказуемое — на вопрос «что сделал?».',
+      explain: 'Подлежащее — снег (что?), сказуемое — выпал (что сделал?). Остальные слова — второстепенные члены предложения.'
+    },
+    {
+      skill: 'Однородные члены',
+      prompt: 'В каком предложении есть однородные сказуемые?',
+      options: ['Дети играли, пели и танцевали.', 'Наступил вечер, и зажглись звёзды.', 'Ветер сорвал листья с деревьев.', 'В парке мы увидели белок и птиц.'], correct: 'Дети играли, пели и танцевали.',
+      hint: 'Сказуемые отвечают на вопросы «что делали?».',
+      explain: 'В первом предложении однородные сказуемые: играли, пели, танцевали. Во втором две грамматические основы, в третьем одно сказуемое, в четвёртом однородные второстепенные члены (белок и птиц).'
+    },
+    {
+      skill: 'Лексика: синонимы',
+      kind: 'input',
+      prompt: 'Подберите синоним к слову <b>«храбрый»</b> и запишите одно слово.',
+      answer: 'смелый', accept: ['смелый', 'отважный', 'бесстрашный', 'мужественный'],
+      placeholder: 'Одно слово',
+      hint: 'Синоним — слово, близкое по значению.',
+      explain: 'Храбрый — смелый, отважный, бесстрашный, мужественный.'
+    },
+    {
+      skill: 'Фразеология',
+      prompt: 'Что означает выражение <b>«бить баклуши»</b>?',
+      options: ['бездельничать', 'громко ссориться', 'быстро бежать', 'усердно работать'], correct: 'бездельничать',
+      hint: 'Этот фразеологизм говорят о том, кто ничего не делает.',
+      explain: 'Бить баклуши — заниматься пустяками, бездельничать.'
+    },
+    {
+      skill: 'Лексика: антонимы',
+      prompt: 'Подберите антоним к слову <b>«щедрый»</b>.',
+      options: ['скупой', 'добрый', 'богатый', 'весёлый'], correct: 'скупой',
+      hint: 'Антоним — слово с противоположным значением.',
+      explain: 'Щедрый — скупой (противоположные по значению слова).'
+    },
+    {
+      skill: 'Пунктуация',
+      prompt: 'В каком предложении перед союзом <b>И</b> нужна запятая?',
+      options: ['Наступил вечер, и зажглись звёзды.', 'Ветер сорвал листья и закружил их.', 'Дети играли и веселились.', 'На столе лежали книги и тетради.'], correct: 'Наступил вечер, и зажглись звёзды.',
+      hint: 'Проверьте, сколько грамматических основ в каждом предложении.',
+      explain: 'В первом предложении две грамматические основы: наступил вечер и зажглись звёзды. Это сложное предложение, поэтому перед И ставится запятая. В остальных предложениях И соединяет однородные члены.'
+    },
+    {
+      skill: 'Падежи',
+      prompt: 'В каком словосочетании существительное стоит в предложном падеже?',
+      options: ['гулял в лесу', 'вышел из леса', 'подошёл к лесу', 'вижу лес'], correct: 'гулял в лесу',
+      hint: 'Вспомните вопросы предложного падежа: о ком? о чём? где?',
+      explain: 'Гулял (где?) в лесу — предложный падеж. Вышел (откуда?) из леса — родительный, подошёл (к чему?) к лесу — дательный, вижу (что?) лес — винительный.'
+    },
+    {
+      skill: 'Части речи',
+      prompt: 'В каком ряду все слова — имена существительные?',
+      options: ['лес, лесник, лесничество', 'белый, белизна, белеть', 'бег, бежать, бегун', 'тишина, тихий, тихо'], correct: 'лес, лесник, лесничество',
+      hint: 'Имя существительное отвечает на вопросы «кто?» или «что?».',
+      explain: 'Лес, лесник, лесничество — имена существительные. В остальных рядах есть прилагательные, глаголы и наречия.'
+    },
+    {
+      skill: 'Текст: основная мысль',
+      prompt: 'Прочитайте текст: <i>«У бабушки в деревне живёт рыжий кот Барсик. Днём он любит спать на тёплой печи, а вечером ловит мышей. Барсик — настоящий помощник и добрый друг всей семьи.»</i> Какова основная мысль текста?',
+      options: ['Рыжий кот Барсик — помощник и друг семьи.', 'Коты любят спать на печи.', 'В деревне много мышей.', 'У бабушки есть внуки.'], correct: 'Рыжий кот Барсик — помощник и друг семьи.',
+      hint: 'Основная мысль — то главное, что хотел сказать автор.',
+      explain: 'Текст рассказывает именно о коте Барсике: он живёт у бабушки, ловит мышей и назван помощником и другом семьи. Остальные утверждения не передают главную мысль.'
+    },
+    {
+      skill: 'Типы речи',
+      prompt: 'Определите тип речи: <i>«Осенью лес особенно красив. Деревья стоят в золотых и багряных нарядах. В воздухе кружатся лёгкие листья.»</i>',
+      options: ['описание', 'повествование', 'рассуждение', 'объяснение'], correct: 'описание',
+      hint: 'Какой вопрос можно поставить к тексту: какой? что произошло? почему?',
+      explain: 'Текст отвечает на вопрос «какой лес?» и рисует картину осеннего леса с помощью признаков — это описание.'
+    },
+    {
+      skill: 'Орфография: Ь после шипящих',
+      prompt: 'В каком слове на конце пишется мягкий знак?',
+      options: ['мыш..', 'врач..', 'товарищ..', 'луч..'], correct: 'мыш..',
+      hint: 'Определите род существительного.',
+      explain: 'Мягкий знак после шипящих пишется на конце существительных женского рода: мышь (ж. р.). Слова врач, товарищ, луч — мужского рода, Ь не пишется.'
+    },
+    {
+      skill: 'Орфография: НЕ',
+      prompt: 'В каком случае <b>НЕ</b> пишется слитно?',
+      options: ['не)навидеть', 'не)знал', 'не)пришёл', 'не)будет'], correct: 'не)навидеть',
+      hint: 'Вспомните правило «НЕ с глаголами» и слова-исключения.',
+      explain: 'Слово ненавидеть не употребляется без НЕ, поэтому пишется слитно. Остальные глаголы с НЕ пишутся раздельно: не знал, не пришёл, не будет.'
+    },
+    {
+      skill: 'Состав слова',
+      prompt: 'Какое окончание в слове <b>«домик»</b>?',
+      options: ['нулевое', '-ик', '-к', '-ом'], correct: 'нулевое',
+      hint: 'Измените слово: домика, домику, домиком.',
+      explain: 'Домик — домика — домику: изменяется только окончание, а в начальной форме оно нулевое. Основа слова — домик, -ик — суффикс.'
+    },
+    {
+      skill: 'Орфография: приставки/суффиксы',
+      kind: 'input',
+      prompt: 'Вставьте пропущенную букву и запишите получившееся слово: <b>предл…гать</b>',
+      answer: 'предлагать', accept: ['предлагать'],
+      placeholder: 'Запишите слово',
+      hint: 'В корне -лаг-/-лож- перед Г пишется А.',
+      explain: 'Предлагать: корень -лаг-, перед Г пишется А.'
+    },
+    {
+      skill: 'Орфография: непроизносимые согласные',
+      kind: 'input',
+      prompt: 'Вставьте пропущенную букву и запишите получившееся слово: <b>учас…ник</b>',
+      answer: 'участник', accept: ['участник'],
+      placeholder: 'Запишите слово',
+      hint: 'Проверочное слово — участие.',
+      explain: 'Участник: проверочное слово «участие», поэтому пишется непроизносимая согласная Т.'
+    },
+    {
+      skill: 'Спряжение глаголов',
+      prompt: 'В каком слове на месте пропуска пишется буква <b>Е</b>?',
+      options: ['он пиш..т', 'он смотр..т', 'он держ..т', 'он гон..т'], correct: 'он пиш..т',
+      hint: 'Вспомните глаголы-исключения II спряжения.',
+      explain: 'Пишет — глагол I спряжения, окончание -ет. Смотрит, держит, гонит — глаголы II спряжения (смотреть, держать, гнать — исключения), окончание -ит.'
+    },
+    {
+      skill: 'Обращение',
+      prompt: 'В каком предложении есть обращение?',
+      options: ['Ребята, берегите природу!', 'Ребята берегут природу.', 'На уроке ребята читали.', 'Мы с ребятами пошли в музей.'], correct: 'Ребята, берегите природу!',
+      hint: 'Обращение называет того, к кому обращаются с речью, и не является членом предложения.',
+      explain: 'В предложении «Ребята, берегите природу!» слово ребята — обращение, оно выделяется запятой.'
+    }
+  ].map(function (t) { return t; });
+
+  function buildRusTasks() {
+    return shuffle(RUS_BANK).slice(0, 5).map(prepareTask);
+  }
+
+  /* ================== ЛИТЕРАТУРА ================== */
+  var LIT_BANK = [
+    {
+      skill: 'Жанры фольклора',
+      prompt: 'Какой жанр относится к устному народному творчеству?',
+      options: ['былина', 'рассказ', 'роман', 'стихотворение'], correct: 'былина',
+      hint: 'Устное народное творчество создавалось народом и передавалось из уст в уста.',
+      explain: 'Былина — жанр устного народного творчества. Рассказ, роман и стихотворение — авторские литературные жанры.'
+    },
+    {
+      skill: 'Авторы и произведения',
+      prompt: 'Кто автор басен «Квартет» и «Свинья под Дубом»?',
+      options: ['И.А. Крылов', 'А.С. Пушкин', 'М.Ю. Лермонтов', 'Н.А. Некрасов'], correct: 'И.А. Крылов',
+      hint: 'Этот писатель прославился своими баснями, их герои часто животные.',
+      explain: 'Иван Андреевич Крылов — автор басен «Квартет», «Свинья под Дубом», «Ворона и Лисица» и многих других.'
+    },
+    {
+      skill: 'Герои произведений',
+      prompt: 'Кто главный герой рассказа И.С. Тургенева «Муму»?',
+      options: ['Герасим', 'Гаврила', 'Капитон', 'Степан'], correct: 'Герасим',
+      hint: 'Это глухонемой дворник, который очень любил свою собачку.',
+      explain: 'Главный герой рассказа «Муму» — глухонемой дворник Герасим.'
+    },
+    {
+      skill: 'Герои произведений',
+      prompt: 'Кто главные герои рассказа Л.Н. Толстого «Кавказский пленник»?',
+      options: ['Жилин и Костылин', 'Том и Гек', 'Кай и Герда', 'Филька и его конь'], correct: 'Жилин и Костылин',
+      hint: 'Два офицера попали в плен, но вели себя по-разному.',
+      explain: 'Главные герои рассказа — русские офицеры Жилин и Костылин.'
+    },
+    {
+      skill: 'Герои произведений',
+      prompt: 'Как звали мальчика — главного героя сказки К.Г. Паустовского «Тёплый хлеб»?',
+      options: ['Филька', 'Ваня', 'Петя', 'Стёпка'], correct: 'Филька',
+      hint: 'Он обидел коня, а потом исправил свою ошибку.',
+      explain: 'Главного героя сказки «Тёплый хлеб» зовут Филька.'
+    },
+    {
+      skill: 'Герои произведений',
+      prompt: 'Кто главный герой сказа П.П. Бажова «Медной горы Хозяйка»?',
+      options: ['Степан', 'Данила-мастер', 'Иван', 'Ерёма'], correct: 'Степан',
+      hint: 'Он встретил Хозяйку Медной горы и получил от неё малахитовую шкатулку.',
+      explain: 'Главный герой сказа — мастер Степан.'
+    },
+    {
+      skill: 'Зарубежная литература',
+      prompt: 'Кто отправился на поиски Кая в сказке Г.Х. Андерсена «Снежная королева»?',
+      options: ['Герда', 'Элиза', 'Русалочка', 'Дюймовочка'], correct: 'Герда',
+      hint: 'Эта девочка прошла долгий путь, чтобы спасти своего друга.',
+      explain: 'Герда отправилась на поиски Кая и спасла его из чертогов Снежной королевы.'
+    },
+    {
+      skill: 'Зарубежная литература',
+      prompt: 'Как зовут друга Тома Сойера из повести Марка Твена?',
+      options: ['Гекльберри Финн', 'Робинзон Крузо', 'Пятница', 'Джим Хокинс'], correct: 'Гекльберри Финн',
+      hint: 'Он бездомный мальчик, который вместе с Томом переживает много приключений.',
+      explain: 'Лучший друг Тома Сойера — Гекльберри Финн.'
+    },
+    {
+      skill: 'Зарубежная литература',
+      prompt: 'Кто написал роман «Робинзон Крузо»?',
+      options: ['Даниэль Дефо', 'Джонатан Свифт', 'Марк Твен', 'Жюль Верн'], correct: 'Даниэль Дефо',
+      hint: 'Этот английский писатель — автор истории о человеке, прожившем много лет на необитаемом острове.',
+      explain: 'Роман «Робинзон Крузо» написал английский писатель Даниэль Дефо.'
+    },
+    {
+      skill: 'Драматургия',
+      prompt: 'Кто написал пьесу-сказку «Двенадцать месяцев»?',
+      options: ['С.Я. Маршак', 'К.И. Чуковский', 'А.С. Пушкин', 'П.П. Бажов'], correct: 'С.Я. Маршак',
+      hint: 'Эту сказку часто показывают в театрах в новогодние праздники.',
+      explain: 'Пьесу-сказку «Двенадцать месяцев» написал Самуил Яковлевич Маршак.'
+    },
+    {
+      skill: 'Теория литературы',
+      prompt: 'Что такое рифма?',
+      options: ['созвучие окончаний строк в стихотворении', 'главная мысль произведения', 'повторение одного и того же слова', 'краткое изречение с моралью'], correct: 'созвучие окончаний строк в стихотворении',
+      hint: 'Послушайте, как звучат последние слова в соседних строках стихотворения.',
+      explain: 'Рифма — созвучие окончаний стихотворных строк.'
+    },
+    {
+      skill: 'Средства выразительности',
+      prompt: 'Как называется образное определение: <b>«золотая осень»</b>?',
+      options: ['эпитет', 'олицетворение', 'сравнение', 'гипербола'], correct: 'эпитет',
+      hint: 'Оно даёт предмету яркую, образную характеристику.',
+      explain: 'Эпитет — образное определение, которое подчёркивает признак предмета: золотая осень.'
+    },
+    {
+      skill: 'Средства выразительности',
+      prompt: 'Какой приём использован в строке <b>«Ветер уснул»</b>?',
+      options: ['олицетворение', 'сравнение', 'эпитет', 'гипербола'], correct: 'олицетворение',
+      hint: 'Неживой предмет наделён свойствами живого существа.',
+      explain: 'Олицетворение — наделение неодушевлённых предметов действиями и свойствами человека: ветер уснул.'
+    },
+    {
+      skill: 'Средства выразительности',
+      prompt: 'Какой приём использован в строке <b>«Лес точно терем расписной»</b>?',
+      options: ['сравнение', 'метафора', 'эпитет', 'олицетворение'], correct: 'сравнение',
+      hint: 'Слова «точно», «как», «словно» помогают сравнить один предмет с другим.',
+      explain: 'Сравнение — сопоставление одного предмета с другим: лес сравнивается с расписным теремом.'
+    },
+    {
+      skill: 'Средства выразительности',
+      prompt: 'Какой приём использован в выражении <b>«костёр рябины красной»</b>?',
+      options: ['метафора', 'сравнение', 'эпитет', 'гипербола'], correct: 'метафора',
+      hint: 'Предмет назван словом, употреблённым в переносном значении.',
+      explain: 'Метафора — скрытое сравнение, перенос названия по сходству: рябина названа костром.'
+    },
+    {
+      skill: 'Виды сказок',
+      prompt: 'Какие бывают народные сказки?',
+      options: ['волшебные, бытовые, о животных', 'весёлые, грустные, страшные', 'стихотворные и прозаические', 'длинные и короткие'], correct: 'волшебные, бытовые, о животных',
+      hint: 'Вспомните, что лежит в основе каждой группы сказок: волшебство, быт или животные.',
+      explain: 'Народные сказки делятся на волшебные, бытовые и сказки о животных.'
+    },
+    {
+      skill: 'Структура сказки',
+      prompt: 'Как называется начало сказки: <b>«В некотором царстве, в некотором государстве…»</b>?',
+      options: ['зачин', 'присказка', 'концовка', 'эпиграф'], correct: 'зачин',
+      hint: 'Этот элемент стоит в самом начале и настраивает на сказочный лад.',
+      explain: 'Зачин — традиционное начало сказки: «В некотором царстве, в некотором государстве…».'
+    },
+    {
+      skill: 'Жанры фольклора',
+      prompt: 'Какой жанр фольклора представляет выражение <b>«Семь раз отмерь — один раз отрежь»</b>?',
+      options: ['пословица', 'загадка', 'сказка', 'былина'], correct: 'пословица',
+      hint: 'Это краткое народное изречение с поучительным смыслом.',
+      explain: 'Пословица — краткое мудрое изречение с поучительным смыслом.'
+    },
+    {
+      skill: 'Авторы и произведения',
+      prompt: 'Кто написал «Сказку о мёртвой царевне и о семи богатырях»?',
+      options: ['А.С. Пушкин', 'В.А. Жуковский', 'П.П. Ершов', 'С.Т. Аксаков'], correct: 'А.С. Пушкин',
+      hint: 'Этот поэт написал «Сказку о рыбаке и рыбке» и «Сказку о золотом петушке».',
+      explain: 'Автор «Сказки о мёртвой царевне и о семи богатырях» — Александр Сергеевич Пушкин.'
+    },
+    {
+      skill: 'Авторы и произведения',
+      prompt: 'Кто написал рассказ «Васюткино озеро»?',
+      options: ['В.П. Астафьев', 'К.Г. Паустовский', 'М.М. Пришвин', 'В.В. Бианки'], correct: 'В.П. Астафьев',
+      hint: 'Этот писатель рассказывает о мальчике, который заблудился в тайге и нашёл озеро.',
+      explain: 'Рассказ «Васюткино озеро» написал Виктор Петрович Астафьев.'
+    },
+    {
+      skill: 'Авторы и произведения',
+      prompt: 'Кто написал произведение «Кладовая солнца»?',
+      options: ['М.М. Пришвин', 'К.Г. Паустовский', 'А.П. Чехов', 'И.С. Тургенев'], correct: 'М.М. Пришвин',
+      hint: 'Главные герои — брат и сестра Митраша и Настя.',
+      explain: '«Кладовая солнца» — произведение Михаила Михайловича Пришвина.'
+    },
+    {
+      skill: 'Теория литературы',
+      prompt: 'Как называется стихотворный размер, в котором ударение падает на второй слог каждой стопы?',
+      options: ['ямб', 'хорей', 'дактиль', 'анапест'], correct: 'ямб',
+      hint: 'Схема этого размера: безударный слог — ударный (0—).',
+      explain: 'Ямб — двусложный стихотворный размер с ударением на втором слоге: «Мороз и солнце; день чудесный!».'
+    },
+    {
+      skill: 'Теория литературы',
+      prompt: 'Как называется разговор двух или нескольких лиц в литературном произведении?',
+      options: ['диалог', 'монолог', 'эпилог', 'пейзаж'], correct: 'диалог',
+      hint: 'Монолог — речь одного героя, а это — речь нескольких.',
+      explain: 'Диалог — разговор двух или нескольких лиц в литературном произведении.'
+    },
+    {
+      skill: 'Сюжет сказки',
+      prompt: 'Чем заканчивается русская народная сказка «Колобок»?',
+      options: ['Лиса съедает Колобка', 'Колобок убегает от лисы', 'Колобок возвращается к бабушке', 'Лиса помогает Колобку'], correct: 'Лиса съедает Колобка',
+      hint: 'Хитрая лиса притворилась, что плохо слышит, и попросила Колобка сесть ей на нос.',
+      explain: 'В конце сказки лиса съедает Колобка: «И — ам его! И не подавилась».'
+    }
+  ];
+
+  function buildLitTasks() {
+    return shuffle(LIT_BANK).slice(0, 5).map(prepareTask);
+  }
+
+  /* ================== ПРЕДМЕТЫ ================== */
+  var SUBJECTS = [
+    { id: 'math', title: 'Математика', icon: '×÷', desc: 'Порядок действий, дроби, уравнения, задачи, проценты и геометрия.', meta: '10 видов заданий · числа меняются каждый раз', build: buildMathTasks },
+    { id: 'rus', title: 'Русский язык', icon: 'Аа', desc: 'Орфография, пунктуация, состав слова, лексика и работа с текстом.', meta: 'Банк из 22 заданий · каждый раз новые', build: buildRusTasks },
+    { id: 'lit', title: 'Литература', icon: 'Кн', desc: 'Авторы и герои, жанры фольклора, средства выразительности, теория.', meta: 'Банк из 24 заданий · каждый раз новые', build: buildLitTasks }
+  ];
+
+  function getSubject(id) {
+    for (var i = 0; i < SUBJECTS.length; i++) if (SUBJECTS[i].id === id) return SUBJECTS[i];
+    return null;
+  }
+
+  /* ================== СОСТОЯНИЕ ================== */
+  var app = {
+    view: 'home',
+    current: null,
+    selected: null,
+    checked: false,
+    hinted: false,
+    store: readStore()
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function showView(view) {
+    app.view = view;
+    $('viewHome').hidden = view !== 'home';
+    $('viewTest').hidden = view !== 'test';
+    $('viewResult').hidden = view !== 'result';
+    window.scrollTo(0, 0);
+    if (view === 'home') renderHome();
+  }
+
+  /* ================== ГЛАВНАЯ ================== */
+  function renderHome() {
+    app.store = readStore();
+    var cards = $('subjectCards');
+    cards.innerHTML = SUBJECTS.map(function (s) {
+      var b = app.store.best && app.store.best[s.id];
+      var bestText = b ? 'Лучший результат: ' + b.score + ' из ' + b.total : 'Ещё не проходили';
+      return '<article class="topic-card">' +
+        '<div class="topic-top"><span class="topic-icon" aria-hidden="true">' + esc(s.icon) + '</span>' +
+        '<span class="topic-best' + (b ? ' has-best' : '') + '">' + esc(bestText) + '</span></div>' +
+        '<h3>' + esc(s.title) + '</h3>' +
+        '<p class="topic-desc">' + esc(s.desc) + '</p>' +
+        '<p class="topic-meta">' + esc(s.meta) + '</p>' +
+        '<button type="button" class="btn btn-dark topic-start" data-subject="' + s.id + '">Начать вариант</button>' +
+        '</article>';
+    }).join('');
+    var buttons = cards.querySelectorAll('[data-subject]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        startSubject(this.getAttribute('data-subject'));
+      });
+    }
+    var parts = SUBJECTS.map(function (s) {
+      var b = app.store.best && app.store.best[s.id];
+      return s.title + ': ' + (b ? b.score + ' из ' + b.total : 'нет результата');
+    });
+    $('bestSummary').textContent = 'Лучшие результаты — ' + parts.join('; ') + '.';
+  }
+
+  /* ================== ВАРИАНТ ================== */
+  function startSubject(id) {
+    var subject = getSubject(id);
+    if (!subject) return;
+    var tasks = subject.build();
+    app.current = {
+      subject: subject,
+      tasks: tasks,
+      idx: 0,
+      answers: [],
+      selected: null,
+      checked: false,
+      hinted: false
+    };
+    showView('test');
+    renderTask();
+  }
+
+  function renderTask() {
+    var cur = app.current;
+    if (!cur) return;
+    var task = cur.tasks[cur.idx];
+    app.selected = null;
+    app.checked = false;
+    app.hinted = false;
+
+    $('testTopic').textContent = cur.subject.title;
+    $('testProgress').textContent = 'Задание ' + (cur.idx + 1) + ' из ' + cur.tasks.length;
+    $('taskSkill').textContent = task.skill;
+    $('taskNum').textContent = 'Задание ' + (cur.idx + 1);
+    $('taskPrompt').innerHTML = task.prompt;
+    var fill = (cur.idx / cur.tasks.length) * 100;
+    if (cur.idx === 0) fill = 3;
+    $('progressFill').style.width = fill + '%';
+
+    var body = $('taskBody');
+    if (task.kind === 'choice') {
+      var letters = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
+      body.innerHTML = '<div class="options" id="optionsBox" role="group" aria-label="Варианты ответа">' +
+        task.options.map(function (opt, i) {
+          return '<button type="button" class="option" data-index="' + i + '">' +
+            '<span class="letter" aria-hidden="true">' + (letters[i] || String(i + 1)) + '</span>' +
+            '<span>' + opt + '</span></button>';
+        }).join('') + '</div>';
+      var opts = body.querySelectorAll('.option');
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].addEventListener('click', function () {
+          if (app.checked) return;
+          app.selected = Number(this.getAttribute('data-index'));
+          var all = body.querySelectorAll('.option');
+          for (var j = 0; j < all.length; j++) all[j].classList.remove('is-selected');
+          this.classList.add('is-selected');
+          $('checkBtn').disabled = false;
+        });
+      }
+    } else {
+      body.innerHTML = '<input class="answer-input" id="answerInput" type="text" autocomplete="off" ' +
+        'inputmode="' + (task.numeric ? 'decimal' : 'text') + '" placeholder="' + esc(task.placeholder || 'Запишите ответ') + '" aria-label="Ваш ответ">' +
+        '<div class="answer-hint">Запишите ответ и нажмите «Проверить».</div>';
+      $('answerInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); checkAnswer(); }
+      });
+      setTimeout(function () { try { $('answerInput').focus(); } catch (e) {} }, 30);
+    }
+
+    $('hintBox').hidden = true;
+    $('hintBox').textContent = task.hint || '';
+    var hb = $('hintBtn');
+    hb.textContent = 'Показать подсказку';
+    hb.setAttribute('aria-expanded', 'false');
+    hb.hidden = !task.hint;
+
+    $('inlineError').hidden = true;
+    $('inlineError').textContent = '';
+    $('taskFeedback').hidden = true;
+    $('taskFeedback').className = 'feedback';
+    $('taskFeedback').innerHTML = '';
+
+    var actions = $('taskActions');
+    if (task.kind === 'choice') {
+      actions.innerHTML = '<button type="button" class="btn btn-dark" id="checkBtn" disabled>Проверить ответ</button>';
+    } else {
+      actions.innerHTML = '<button type="button" class="btn btn-dark" id="checkBtn">Проверить ответ</button>';
+    }
+    $('checkBtn').addEventListener('click', checkAnswer);
+  }
+
+  function getInputValue() {
+    var input = $('answerInput');
+    return input ? input.value : '';
+  }
+
+  function isAnswerCorrect(task, userValue) {
+    if (task.kind === 'choice') {
+      return app.selected === task.answer;
+    }
+    if (task.numeric) {
+      var norm = normalize(userValue, true);
+      if (norm === '') return false;
+      var num = Number(norm);
+      if (!isFinite(num)) return false;
+      var ansNum = Number(normalize(task.answer, true));
+      return Math.abs(num - ansNum) < 1e-9;
+    }
+    var normText = normalize(userValue, false);
+    if (!normText) return false;
+    for (var i = 0; i < task.accept.length; i++) {
+      if (normText === normalize(task.accept[i], false)) return true;
+    }
+    return false;
+  }
+
+  function answerText(task) {
+    if (task.kind === 'choice') return task.options[task.answer];
+    return task.answer;
+  }
+
+  function checkAnswer() {
+    var cur = app.current;
+    if (!cur || app.checked) return;
+    var task = cur.tasks[cur.idx];
+    var userValue = '';
+    if (task.kind === 'choice') {
+      if (app.selected === null) {
+        $('inlineError').textContent = 'Сначала выберите вариант ответа.';
+        $('inlineError').hidden = false;
+        return;
+      }
+      userValue = task.options[app.selected];
+    } else {
+      userValue = getInputValue();
+      if (!String(userValue).trim()) {
+        $('inlineError').textContent = 'Сначала введите ответ.';
+        $('inlineError').hidden = false;
+        return;
+      }
+    }
+    $('inlineError').hidden = true;
+    var correct = isAnswerCorrect(task, userValue);
+    app.checked = true;
+    cur.checked = true;
+    cur.answers.push({ task: task, user: userValue, correct: correct, hinted: app.hinted });
+
+    if (task.kind === 'choice') {
+      var opts = $('taskBody').querySelectorAll('.option');
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].disabled = true;
+        opts[i].classList.remove('is-selected');
+        if (i === task.answer) opts[i].classList.add('is-correct');
+        if (i === app.selected && !correct) opts[i].classList.add('is-wrong');
+      }
+    } else {
+      var input = $('answerInput');
+      if (input) input.disabled = true;
+    }
+
+    var fb = $('taskFeedback');
+    fb.hidden = false;
+    if (correct) {
+      fb.className = 'feedback good';
+      fb.innerHTML = '<strong>Верно!</strong><span class="answer-line">' + task.explain + '</span>';
+    } else {
+      fb.className = 'feedback bad';
+      fb.innerHTML = '<strong>Пока неверно</strong><span class="answer-line">Ваш ответ: <b>' + esc(userValue) + '</b>. Правильный ответ: <b>' + esc(answerText(task)) + '</b>.</span><span class="answer-line">' + task.explain + '</span>';
+    }
+
+    $('hintBtn').hidden = true;
+    $('hintBox').hidden = true;
+    var isLast = cur.idx === cur.tasks.length - 1;
+    var actions = $('taskActions');
+    actions.innerHTML = '<button type="button" class="btn btn-dark" id="nextBtn">' + (isLast ? 'Показать результат' : 'Следующее задание') + '</button>';
+    $('nextBtn').addEventListener('click', nextTask);
+    setTimeout(function () { try { $('nextBtn').focus(); } catch (e) {} }, 30);
+  }
+
+  function nextTask() {
+    var cur = app.current;
+    if (!cur) return;
+    cur.idx += 1;
+    if (cur.idx >= cur.tasks.length) {
+      finishVariant();
+    } else {
+      renderTask();
+    }
+  }
+
+  /* ================== РЕЗУЛЬТАТ ================== */
+  function starsFor(score, total) {
+    if (score >= total) return 3;
+    if (score >= total - 1) return 2;
+    if (score >= Math.ceil(total / 2)) return 1;
+    return 0;
+  }
+
+  function finishVariant() {
+    var cur = app.current;
+    if (!cur) return;
+    var answers = cur.answers;
+    var score = answers.filter(function (a) { return a.correct; }).length;
+    var total = answers.length;
+    var subject = cur.subject;
+
+    var store = readStore();
+    if (!store.best) store.best = {};
+    var prev = store.best[subject.id];
+    if (!prev || score > prev.score || (score === prev.score && total > prev.total)) {
+      store.best[subject.id] = { score: score, total: total };
+    }
+    store.totalRuns = (store.totalRuns || 0) + 1;
+    writeStore(store);
+    app.store = store;
+
+    $('progressFill').style.width = '100%';
+    var stars = starsFor(score, total);
+    $('resultSubject').textContent = subject.title;
+    $('resultScore').textContent = score + ' из ' + total;
+    $('resultStars').innerHTML = [0, 1, 2].map(function (i) {
+      return '<span class="' + (i < stars ? 'star--on' : '') + '">★</span>';
+    }).join('');
+    $('resultStars').setAttribute('aria-label', 'Звёзд: ' + stars + ' из 3');
+    $('resultStarsText').textContent = ['Не расстраивайся — попробуй ещё раз!', 'Есть базовый результат.', 'Хороший результат!', 'Отличный результат!'][stars];
+    var title = score === total ? 'Отлично, всё верно!' : (score >= total - 1 ? 'Хороший результат!' : (score >= Math.ceil(total / 2) ? 'Неплохо, но есть что повторить' : 'Стоит потренироваться ещё'));
+    $('resultTitle').textContent = title;
+    $('resultNote').textContent = 'Посмотри разбор ниже: там указаны правильные ответы и короткие объяснения. Затем можно пройти новый вариант — задания и числа обновятся.';
+
+    var review = $('resultReview');
+    review.innerHTML = answers.map(function (a, i) {
+      var cls = a.correct ? 'rule-ok' : 'rule-bad';
+      var head = a.correct ? '✓ Задание ' + (i + 1) + ' — верно.' : '✗ Задание ' + (i + 1) + ' — ваш ответ: «' + esc(a.user) + '»; верно: «' + esc(answerText(a.task)) + '».';
+      return '<li class="' + cls + '"><strong>' + head + '</strong> ' + (a.task.explain || '') + '</li>';
+    }).join('');
+
+    showView('result');
+    try { $('resultTitle').focus(); } catch (e) {}
+  }
+
+  /* ================== СОБЫТИЯ ================== */
+  function bindEvents() {
+    $('btnBack').addEventListener('click', function () {
+      app.current = null;
+      showView('home');
+    });
+    $('btnToHome').addEventListener('click', function () {
+      app.current = null;
+      showView('home');
+    });
+    $('btnAgain').addEventListener('click', function () {
+      if (app.current) startSubject(app.current.subject.id);
+    });
+    $('hintBtn').addEventListener('click', function () {
+      var box = $('hintBox');
+      if (!box) return;
+      app.hinted = true;
+      var show = box.hidden;
+      box.hidden = !show;
+      this.setAttribute('aria-expanded', show ? 'true' : 'false');
+      this.textContent = show ? 'Скрыть подсказку' : 'Показать подсказку';
+    });
+
+    var resetBtn = $('resetVpr');
+    var armed = false, timer = null;
+    resetBtn.addEventListener('click', function () {
+      if (!armed) {
+        armed = true;
+        resetBtn.classList.add('is-armed');
+        resetBtn.textContent = 'Нажмите ещё раз, чтобы сбросить';
+        timer = setTimeout(function () {
+          armed = false;
+          resetBtn.classList.remove('is-armed');
+          resetBtn.textContent = 'Сбросить результаты';
+        }, 4000);
+        return;
+      }
+      clearTimeout(timer);
+      armed = false;
+      resetBtn.classList.remove('is-armed');
+      resetBtn.textContent = 'Сбросить результаты';
+      writeStore(defaultStore());
+      memoryStore = null;
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      app.store = readStore();
+      renderHome();
+    });
+
+    // Поддержка клавиш 1-4 для выбора варианта ответа
+    document.addEventListener('keydown', function (e) {
+      if (app.view !== 'test' || app.checked) return;
+      var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+      var n = Number(e.key);
+      if (n >= 1 && n <= 4 && app.current) {
+        var task = app.current.tasks[app.current.idx];
+        if (task.kind === 'choice' && task.options.length >= n) {
+          var btn = $('taskBody').querySelector('.option[data-index="' + (n - 1) + '"]');
+          if (btn) { btn.click(); }
+        }
+      }
+    });
+  }
+
+  bindEvents();
+  renderHome();
+
+  // Доступ для автотестов и отладки (не влияет на интерфейс)
+  window.__VPR = {
+    subjects: SUBJECTS,
+    state: app,
+    buildTasks: function (id) {
+      var s = getSubject(id);
+      return s ? s.build() : [];
+    }
+  };
+})();
+</script>
+</body>
+</html>
