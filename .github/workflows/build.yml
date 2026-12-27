@@ -11,6 +11,7 @@ on:
       - '.github/scripts/add-geo.py'
       - '.github/scripts/add-hist.py'
       - '.github/scripts/add-inf.py'
+      - '.github/scripts/add-mus.py'
   workflow_dispatch:
 
 permissions:
@@ -47,6 +48,10 @@ jobs:
         run: |
           cat parts/inf.gz.* | gunzip > /tmp/inf.js
           python3 .github/scripts/add-inf.py /tmp/inf.js
+      - name: Добавить предмет «Музыка»
+        run: |
+          cat parts/mus.gz.* | gunzip > /tmp/mus.js
+          python3 .github/scripts/add-mus.py /tmp/mus.js
       - name: Собрать README
         run: cat parts/readme.gz.* | gunzip > README.md
       - name: Собрать vpr.html
