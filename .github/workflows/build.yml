@@ -7,6 +7,7 @@ on:
       - 'parts/**'
       - '.github/workflows/build.yml'
       - '.github/scripts/add-vpr-link.py'
+      - '.github/scripts/add-bio.py'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +28,10 @@ jobs:
         run: cat parts/site.gz.* | gunzip > index.html
       - name: Добавить ссылку на страницу ВПР
         run: python3 .github/scripts/add-vpr-link.py
+      - name: Добавить предмет «Биология»
+        run: |
+          cat parts/bio.gz.* | gunzip > /tmp/bio.js
+          python3 .github/scripts/add-bio.py /tmp/bio.js
       - name: Собрать vpr.html
         run: |
           if ls parts/vpr.gz.* >/dev/null 2>&1; then
