@@ -18,6 +18,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      LC_ALL: C
     steps:
       - uses: actions/checkout@v4
       - name: Собрать index.html
